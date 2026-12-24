@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Gravity Drop — guide a falling orb through gravity shear streams, singularity cores, and shifting phase gates. Risk-dive for ×5 overvelocity. Play free in your browser.">
+  <title>Gravity Drop — Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+  <!-- Shared animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+
+  <div class="game-page">
+
+    <header class="arcade-header">
+      <a href="../" class="back-link" id="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient title-gd">Gravity Drop</h1>
+      <div class="arcade-header__right">
+        <button type="button" class="mute-btn" id="btn-mute" title="Toggle sound (M)" aria-pressed="false" aria-label="Toggle sound">🔊 SFX</button>
+      </div>
+    </header>
+
+    <!-- HUD -->
+    <div class="hud">
+      <span class="hud__score" id="hud-score">Score: 0</span>
+      <div class="hud__meta">
+        <span class="hud__depth" id="hud-depth">0m</span>
+        <span class="hud__mult" id="hud-mult">×1</span>
+      </div>
+      <span class="hud__high" id="hud-high">Best: 0</span>
+    </div>
+
+    <!-- Canvas + Overlays -->
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Start Overlay -->
+      <div class="overlay overlay--visible" id="overlay-start">
+        <div class="overlay__bg"></div>
+        <div class="overlay__content">
+          <h2 class="overlay__title">Gravity Drop</h2>
+          <div class="overlay__orb-art" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="overlay__subtitle">Ride gravity shear, dodge singularities &amp; risk-dive for ×5</p>
+          <div class="overlay__legend" aria-hidden="true">
+            <span class="legend-chip legend-chip--shear">⚡ Shear Streams</span>
+            <span class="legend-chip legend-chip--well">◉ Gravity Wells</span>
+            <span class="legend-chip legend-chip--dive">🔥 Dive &amp; Graze</span>
+          </div>
+          <p class="overlay__keys">← → / Drag to steer · ↓ / Space to dive · P Pause · M Mute</p>
+          <p class="overlay__prompt">Press any key or tap to start</p>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="overlay overlay--hidden" id="overlay-pause">
+        <div class="overlay__bg"></div>
+        <div class="overlay__content">
+          <h2 class="overlay__title">Paused</h2>
+          <p class="overlay__subtitle">Gravity field suspended</p>
+          <p class="overlay__prompt">Press P or tap to resume</p>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="overlay overlay--hidden" id="overlay-gameover">
+        <div class="overlay__bg"></div>
+        <div class="overlay__content">
+          <h2 class="overlay__title">Game Over</h2>
+          <p class="overlay__final-label">Score</p>
+          <div class="overlay__final-score" id="final-score">0</div>
+          <div class="overlay__high-score" id="final-high">Best: 0</div>
+          <div class="overlay__stats">
+            <span id="final-depth">Depth: 0m</span>
+            <span id="final-best-depth">Best: 0m</span>
+            <span id="final-grazes">Grazes: 0 · Peak ×1</span>
+          </div>
+          <div class="overlay__new-best overlay--hidden" id="new-best">★ New Best! ★</div>
+          <p class="overlay__prompt">Press any key or tap to play again</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Controls -->
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="mobile-controls__row">
+        <button type="button" class="mobile-btn" data-dir="left" aria-label="Move Left">◀</button>
+        <button type="button" class="mobile-btn mobile-btn--dive" data-dir="boost" aria-label="Risk-Dive Boost">▼</button>
+        <button type="button" class="mobile-btn" data-dir="right" aria-label="Move Right">▶</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=2"></script>
+
+</body>
+
+</html>

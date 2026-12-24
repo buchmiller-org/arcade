@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Starfield Survivor — Weave through bullet-hell cosmic debris, graze threats to charge your EMP Phase Dash, and survive. Play free in your browser.">
+  <title>Starfield Survivor — Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+  <!-- Shared animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+
+  <div class="game-page">
+
+    <header class="arcade-header">
+      <a href="../" class="back-link" id="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient title-ss">Starfield Survivor</h1>
+      <div class="arcade-header__right">
+        <button type="button" class="mute-btn" id="btn-mute" title="Toggle sound (M)" aria-pressed="false" aria-label="Toggle sound">🔊 SFX</button>
+      </div>
+    </header>
+
+    <!-- Game Container -->
+    <div class="game-container" id="game-container">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Mobile / Touch EMP Phase Dash Trigger -->
+      <button type="button" class="emp-btn" id="btn-emp" aria-label="Trigger EMP Phase Dash">⚡ 0%</button>
+
+      <!-- Title Overlay -->
+      <div class="screen screen--active" id="screen-title">
+        <div class="overlay__bg"></div>
+        <div class="overlay__content">
+          <div class="title-art" aria-hidden="true">
+            <div class="title-ship"></div>
+            <div class="title-debris title-debris--1"></div>
+            <div class="title-debris title-debris--2"></div>
+            <div class="title-debris title-debris--3"></div>
+            <div class="title-debris title-debris--4"></div>
+          </div>
+          <h2 class="overlay__title">Starfield Survivor</h2>
+          <p class="overlay__subtitle">Weave through cosmic debris, graze threats to charge your Surge Ring, and unleash an EMP Phase Dash.</p>
+          <button type="button" class="btn btn--primary" id="btn-start">Launch</button>
+          <div class="title-hints">
+            <span class="control-hint">Mouse / Touch / WASD to steer</span>
+            <span class="control-hint">Space / Shift / Double-Tap · EMP Dash</span>
+            <span class="control-hint">P Pause · M Mute</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div class="screen" id="screen-pause">
+        <div class="overlay__bg"></div>
+        <div class="overlay__content">
+          <h2 class="overlay__title">Paused</h2>
+          <p class="overlay__subtitle">Thrusters suspended in deep space</p>
+          <button type="button" class="btn btn--primary" id="btn-resume">Resume</button>
+          <div class="title-hints">
+            <span class="control-hint">Press P or Esc to resume</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="screen" id="screen-gameover">
+        <div class="overlay__bg"></div>
+        <div class="overlay__content">
+          <h2 class="overlay__title overlay__title--fail">Hull Breached</h2>
+          <p class="overlay__subtitle">Your ship couldn't withstand the onslaught…</p>
+          <div class="new-best-badge" id="go-new-best" hidden>★ NEW BEST SCORE ★</div>
+          <div class="gameover-stats">
+            <div class="stat-row"><span>Score</span><span id="go-score">0</span></div>
+            <div class="stat-row"><span>Time Survived</span><span id="go-time">0:00</span></div>
+            <div class="stat-row"><span>Near Misses</span><span id="go-graze">0</span></div>
+            <div class="stat-row"><span>EMP Vaporized</span><span id="go-emp">0</span></div>
+            <div class="stat-row stat-row--highlight"><span>Best Score</span><span id="go-high">0</span></div>
+          </div>
+          <button type="button" class="btn btn--primary" id="btn-retry">Try Again</button>
+        </div>
+      </div>
+
+    </div><!-- /game-container -->
+
+  </div><!-- /game-page -->
+
+  <!-- Game scripts (order: audio → entities → renderer → game) -->
+  <script src="audio.js?v=1"></script>
+  <script src="entities.js?v=2"></script>
+  <script src="renderer.js?v=2"></script>
+  <script src="game.js?v=2"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Gravity Wars — artillery duels bent by the gravity of multiple planets.">
+  <title>Gravity Wars — Arcade</title>
+
+  <!-- Google Fonts: Orbitron (headers) & Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+
+  <!-- Shared Arcade Design System -->
+  <link rel="stylesheet" href="../styles.css">
+
+  <!-- Shared Favicon Snippet (change emoji as appropriate) -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>">
+
+  <!-- Game-Specific Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Shared animated arcade background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Standard Arcade Header with Back Link -->
+    <header class="arcade-header">
+      <a href="../" class="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient">Gravity Wars</h1>
+    </header>
+
+    <!-- Game Mode Selection (shown on startup) -->
+    <section class="menu" id="menu" aria-label="Game mode selection">
+      <div class="menu__grid">
+        <div class="menu-card menu-card--ai">
+          <h2 class="menu-card__title">Vs AI</h2>
+          <p class="menu-card__desc">First to 3 rounds. Pick your opponent.</p>
+          <div class="menu-card__actions" id="menu-ai"></div>
+        </div>
+        <div class="menu-card menu-card--local">
+          <h2 class="menu-card__title">2-Player Local</h2>
+          <p class="menu-card__desc">Hotseat duel on one screen.</p>
+          <div class="menu-card__actions">
+            <button type="button" class="menu-btn" id="menu-local">Start Duel<small>P1 vs P2</small></button>
+          </div>
+        </div>
+        <div class="menu-card menu-card--solo">
+          <h2 class="menu-card__title">Solo Challenges</h2>
+          <p class="menu-card__desc">Limited ammo. Destroy every drone. Fewer shots, more stars.
+            <span class="menu-card__total" id="menu-star-total"></span></p>
+          <div class="level-grid" id="level-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Game Area -->
+    <main class="game-container" id="game-container" hidden>
+      <!-- Mode bar: back to the mode selector, current mode, retry (challenges), audio mute -->
+      <div class="mode-bar">
+        <button type="button" class="mini-btn" id="menu-btn">☰ Modes</button>
+        <span class="mode-bar__label" id="mode-label"></span>
+        <button type="button" class="mini-btn" id="retry-btn" hidden>↻ Retry</button>
+        <button type="button" class="mini-btn mute-btn" id="mute-btn" aria-pressed="false" aria-label="Mute audio">🔊 SFX</button>
+      </div>
+
+      <!-- Challenge HUD: level, ammo, targets -->
+      <div class="hud hud--challenge" id="chal-hud" hidden>
+        <div class="hud__center-block">
+          <span class="hud__label" id="chal-level">LEVEL 1</span>
+          <span class="chal-name" id="chal-name"></span>
+        </div>
+        <div class="hud__center-block">
+          <span class="hud__label">AMMO</span>
+          <span class="pips" id="chal-ammo" aria-live="polite"></span>
+        </div>
+        <div class="hud__center-block">
+          <span class="hud__label">DRONES</span>
+          <span class="hud__value" id="chal-targets">0</span>
+        </div>
+      </div>
+
+      <!-- HUD: health + score per player -->
+      <div class="hud" id="match-hud">
+        <div class="hud__player hud__player--p1" id="hud-p1">
+          <div class="hud__row"><span class="hud__name">P1</span><span class="hud__score" id="score-p1">0</span></div>
+          <div class="hpbar"><div class="hpbar__fill" id="hp-p1"></div><span class="hpbar__text" id="hp-text-p1">100</span></div>
+        </div>
+        <div class="hud__center">
+          <span class="hud__label" id="hud-round">ROUND 1</span>
+          <span class="hud__value" id="hud-turn">P1</span>
+        </div>
+        <div class="hud__player hud__player--p2" id="hud-p2">
+          <div class="hud__row"><span class="hud__score" id="score-p2">0</span><span class="hud__name">P2</span></div>
+          <div class="hpbar"><div class="hpbar__fill" id="hp-p2"></div><span class="hpbar__text" id="hp-text-p2">100</span></div>
+        </div>
+      </div>
+
+      <!-- Canvas Container (scales responsively, 4:3) -->
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+        <div class="banner" id="banner" hidden></div>
+        <div class="ai-status" id="ai-status" hidden role="status">Computing trajectory<span class="ai-status__dots" aria-hidden="true"></span></div>
+        <div class="hint-card" id="hint-card" hidden></div>
+      </div>
+
+      <!-- Precision controls -->
+      <section class="controls" id="controls" aria-label="Firing controls">
+        <div class="weapons" id="weapons" role="group" aria-label="Weapon"></div>
+        <div class="sliders">
+          <div class="ctl">
+            <label class="ctl__label" for="angle-range">ANGLE <output id="angle-out">0°</output></label>
+            <div class="ctl__row">
+              <button type="button" class="step-btn" data-step="angle" data-delta="-1" aria-label="Angle down">−</button>
+              <input type="range" id="angle-range" min="0" max="360" step="1" value="30">
+              <button type="button" class="step-btn" data-step="angle" data-delta="1" aria-label="Angle up">+</button>
+            </div>
+          </div>
+          <div class="ctl">
+            <label class="ctl__label" for="power-range">POWER <output id="power-out">50%</output></label>
+            <div class="ctl__row">
+              <button type="button" class="step-btn" data-step="power" data-delta="-1" aria-label="Power down">−</button>
+              <input type="range" id="power-range" min="1" max="100" step="1" value="50">
+              <button type="button" class="step-btn" data-step="power" data-delta="1" aria-label="Power up">+</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="fire-btn" id="fire-btn">FIRE</button>
+      </section>
+      <p class="hint">Drag back from your ship &amp; release &middot; <kbd>←</kbd><kbd>→</kbd> angle &middot; <kbd>↑</kbd><kbd>↓</kbd> power &middot; <kbd>Space</kbd> fire / split</p>
+    </main>
+
+    <!-- Match-over modal -->
+    <div class="modal" id="modal" hidden>
+      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 class="modal__title" id="modal-title">VICTORY</h2>
+        <div class="modal__stars" id="modal-stars" hidden aria-hidden="true"></div>
+        <p class="modal__text" id="modal-text"></p>
+        <div class="modal__actions">
+          <button type="button" class="fire-btn" id="rematch-btn">PLAY AGAIN</button>
+          <button type="button" class="fire-btn fire-btn--ghost" id="modal-alt-btn" hidden>RETRY</button>
+          <button type="button" class="fire-btn fire-btn--ghost" id="modal-menu-btn">MODES</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Game Scripts (split into multiple files if complexity grows) -->
+  <script src="physics.js"></script>
+  <script src="entities.js"></script>
+  <script src="weapons.js"></script>
+  <script src="ai.js"></script>
+  <script src="challenges.js"></script>
+  <script src="audio.js"></script>
+  <script src="renderer.js"></script>
+  <script src="game.js"></script>
+
+</body>
+
+</html>

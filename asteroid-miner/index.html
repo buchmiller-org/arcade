@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Asteroid Miner — a relaxing idle clicker where you extract rare minerals from deep space anomalies. Play free in your browser.">
+  <title>Asteroid Miner — Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+
+<body>
+
+  <!-- Shared animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+
+  <div class="game-page">
+
+    <header class="arcade-header">
+      <a href="../" class="back-link" id="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient title-am">Asteroid Miner</h1>
+      <div class="arcade-header__right">
+        <button type="button" class="header-btn mute-btn" id="btn-mute" title="Toggle sound (M)" aria-pressed="false" aria-label="Toggle sound">🔊 SFX</button>
+        <button type="button" class="header-btn reset-btn" id="btn-reset" title="Reset save data" aria-label="Reset save data">↺ Reset</button>
+      </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <div class="game-container" id="game-container">
+
+      <!-- Starfield & Comet Canvas (behind everything) -->
+      <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+
+      <!-- Resource HUD -->
+      <div class="hud" id="hud">
+        <div class="hud__item" id="hud-credits-item">
+          <span class="hud__label">Credits</span>
+          <span class="hud__value" id="hud-credits">0</span>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">Depth</span>
+          <span class="hud__value" id="hud-depth">1</span>
+          <span class="hud__sub" id="hud-depth-name">Rocky</span>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">Credits / sec</span>
+          <span class="hud__value" id="hud-cps">0</span>
+        </div>
+        <div class="hud__item hud__item--crystals" id="hud-crystals-item" hidden>
+          <span class="hud__label">Exo-Crystals</span>
+          <span class="hud__value hud__value--crystal" id="hud-crystals">0</span>
+          <span class="hud__sub" id="hud-crystals-bonus">+0%</span>
+        </div>
+      </div>
+
+      <!-- Asteroid Mining Stage -->
+      <div class="mining-stage">
+        <!-- Active Comet Frenzy Banner -->
+        <div class="frenzy-banner" id="frenzy-banner" hidden>
+          <div class="frenzy-banner__top">
+            <span class="frenzy-banner__label">☄️ COMET FRENZY ×5</span>
+            <span class="frenzy-banner__timer" id="frenzy-timer">15.0s</span>
+          </div>
+          <div class="frenzy-banner__track">
+            <div class="frenzy-banner__fill" id="frenzy-bar"></div>
+          </div>
+        </div>
+
+        <div class="asteroid-zone" id="asteroid-zone">
+          <div class="asteroid asteroid--tier-1" id="asteroid" role="button" tabindex="0" aria-label="Mine asteroid">
+            <div class="asteroid__ring" aria-hidden="true"></div>
+            <div class="asteroid__body" id="asteroid-body">
+              <div class="asteroid__crater asteroid__crater--1"></div>
+              <div class="asteroid__crater asteroid__crater--2"></div>
+              <div class="asteroid__crater asteroid__crater--3"></div>
+              <div class="asteroid__crater asteroid__crater--4"></div>
+              <svg class="asteroid__cracks" id="asteroid-cracks" viewBox="0 0 160 160" aria-hidden="true">
+                <path class="crack-line" d="M 32 48 L 54 62 L 49 78 L 72 90 L 66 112" />
+                <path class="crack-line" d="M 118 38 L 98 56 L 106 74 L 84 88 L 96 108 L 116 122" />
+                <path class="crack-line crack-line--fine" d="M 54 62 L 74 52 L 98 56" />
+                <path class="crack-line crack-line--fine" d="M 72 90 L 84 88" />
+                <path class="crack-line crack-line--fine" d="M 42 104 L 66 112 L 82 128" />
+              </svg>
+            </div>
+            <div class="asteroid__glow" id="asteroid-glow"></div>
+          </div>
+          <div class="mineral-burst" id="mineral-burst" aria-hidden="true"></div>
+        </div>
+
+        <!-- Laser Resonance Heat Bar -->
+        <div class="resonance-wrap" id="resonance-wrap">
+          <div class="resonance-header">
+            <span class="resonance-label" id="resonance-tier">RESONANCE</span>
+            <span class="resonance-mult" id="resonance-mult">×1.0</span>
+          </div>
+          <div class="resonance-track">
+            <div class="resonance-fill" id="resonance-fill"></div>
+          </div>
+        </div>
+
+        <!-- Depth Milestone Strip -->
+        <div class="depth-progress">
+          <span class="depth-progress__text" id="depth-progress-text">Next: Crystalline — 120 🪙</span>
+          <div class="depth-progress__track">
+            <div class="depth-progress__fill" id="depth-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expedition Control Panel (revealed once threshold or prestige count is reached) -->
+      <section class="prestige-panel" id="prestige-panel" hidden aria-label="Expedition Control">
+        <div class="prestige-panel__info">
+          <div class="prestige-panel__eyebrow" id="prestige-sector">Sector 1 · Outer Belt</div>
+          <h2 class="prestige-panel__title">Expedition Control</h2>
+          <p class="prestige-panel__desc" id="prestige-summary">Unspent: 0 💎 (+0% passive)</p>
+          <p class="prestige-panel__gain" id="prestige-gain">Mine 50K more 🪙 this expedition to earn +1 💎</p>
+        </div>
+        <div class="prestige-panel__actions">
+          <button type="button" class="prestige-btn prestige-btn--advance" id="btn-advance-sector" disabled>Unlock Sector 2 (Depth 6)</button>
+          <button type="button" class="prestige-btn" id="btn-prestige" disabled>Return to Base (+0 💎)</button>
+        </div>
+      </section>
+
+      <!-- Upgrade Panels -->
+      <div class="upgrades-panel" id="upgrades-panel">
+        <div class="upgrades-panel__header">
+          <div class="ops-tabs" role="tablist" aria-label="Operations Console">
+            <button type="button" class="ops-tab is-active" id="tab-fleet" data-tab="fleet" role="tab" aria-selected="true">⛏️ Fleet</button>
+            <button type="button" class="ops-tab" id="tab-rig" data-tab="rig" role="tab" aria-selected="false">⚡ Laser &amp; Rig</button>
+            <button type="button" class="ops-tab" id="tab-exolab" data-tab="exolab" role="tab" aria-selected="false">💎 Exo-Lab <span class="ops-tab__badge" id="tab-exolab-badge" hidden>0</span></button>
+          </div>
+          <div class="buy-mode" id="buy-mode" role="group" aria-label="Purchase quantity">
+            <button type="button" class="buy-mode__btn is-active" id="btn-buy-1" data-mode="1" aria-pressed="true">1×</button>
+            <button type="button" class="buy-mode__btn" id="btn-buy-10" data-mode="10" aria-pressed="false">10×</button>
+            <button type="button" class="buy-mode__btn" id="btn-buy-max" data-mode="max" aria-pressed="false" title="Buy maximum affordable (B to cycle)">MAX</button>
+          </div>
+        </div>
+        <p class="ops-subtitle" id="ops-subtitle">Automated fleet · mines 24/7</p>
+        <div class="upgrades-list" id="upgrades-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Achievements & Telemetry Toast Area -->
+      <div class="toast-area" id="toast-area" aria-live="polite"></div>
+
+    </div>
+
+  </div>
+
+  <!-- Lightweight Confirmation Modal (Sector Jump & Reset Save) -->
+  <div class="modal" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <div class="modal__backdrop" id="confirm-backdrop"></div>
+    <div class="modal__card">
+      <h2 class="modal__title" id="confirm-title">Confirm Action</h2>
+      <p class="modal__desc" id="confirm-desc"></p>
+      <div class="modal__actions">
+        <button type="button" class="modal__btn modal__btn--cancel" id="btn-confirm-cancel">Cancel</button>
+        <button type="button" class="modal__btn modal__btn--ok" id="btn-confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=7"></script>
+
+</body>
+
+</html>

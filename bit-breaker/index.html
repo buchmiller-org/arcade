@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description" content="Smash through 10 neon brick formations featuring armored plating, explosive chain cores, ricochet bumpers, and 6 classic power-up capsules.">
+  <title>Bit Breaker — Arcade</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+</head>
+<body>
+
+  <!-- Shared animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+  <div class="orb orb--3" aria-hidden="true"></div>
+
+  <!-- Standard Arcade Header -->
+  <header class="arcade-header">
+    <a href="../" class="back-link">← Back to Arcade</a>
+    <h1 class="arcade-header__title arcade-header__title--gradient title-bb">Bit Breaker</h1>
+    <div class="arcade-header__right">
+      <button type="button" class="header-btn mute-btn" id="btn-mute" title="Toggle sound (M)" aria-pressed="false" aria-label="Toggle sound">🔊 SFX</button>
+    </div>
+  </header>
+
+  <!-- Game Container -->
+  <main class="game-container">
+
+    <!-- HUD Header -->
+    <div class="hud">
+      <div class="hud-left">
+        <div class="score-row">
+          <span class="hud-label">SCORE</span>
+          <span id="score-display" class="hud-value">0</span>
+        </div>
+        <div class="score-row">
+          <span class="hud-label hud-label--combo">BEST</span>
+          <span id="best-score-display" class="hud-value hud-value--best">0</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="score-row center-row">
+          <span class="hud-label">STAGE</span>
+          <span id="level-display" class="hud-value">1</span>
+        </div>
+        <div id="stage-name-display" class="stage-name">Neon Gateway</div>
+      </div>
+      <div class="hud-right">
+        <div class="score-row right-row">
+          <span class="hud-label">LIVES</span>
+          <span id="lives-display" class="hud-value">3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Power-up Status Strip (fixed min-height prevents layout shift) -->
+    <div id="powerup-bar" class="powerup-bar" aria-live="polite"></div>
+
+    <div id="game-stage" class="game-stage">
+
+      <!-- Combo Indicator -->
+      <div id="combo-container" class="combo-container hidden">
+        <span id="combo-value">x1</span>
+      </div>
+
+      <!-- Overlays -->
+      <div id="start-overlay" class="overlay active">
+        <h2>Ready?</h2>
+        <p>Tap, click, or press Space to launch</p>
+        <p id="start-best-stage" class="overlay-sub"></p>
+      </div>
+
+      <div id="level-overlay" class="overlay">
+        <h2 id="level-overlay-title">Stage Complete!</h2>
+        <p id="level-overlay-subtitle">Preparing next formation...</p>
+      </div>
+
+      <div id="pause-overlay" class="overlay">
+        <h2>Paused</h2>
+        <p>Press P or click Resume to continue</p>
+        <button type="button" id="resume-btn" class="arcade-btn">Resume</button>
+      </div>
+
+      <div id="game-over-overlay" class="overlay">
+        <h2>Game Over</h2>
+        <p class="overlay-stat">Final Score: <span id="final-score">0</span></p>
+        <p class="overlay-sub">Reached Stage <span id="final-stage">1</span></p>
+        <button type="button" id="restart-btn" class="arcade-btn">Play Again</button>
+      </div>
+
+      <canvas id="gameCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <div class="controls-hint">
+      <p>Mouse, Touch Drag, or ← → / A D to steer · Space Launch / Fire · P Pause · M Mute</p>
+    </div>
+  </main>
+
+  <script src="levels.js?v=2"></script>
+  <script src="particles.js?v=2"></script>
+  <script src="audio.js?v=2"></script>
+  <script src="game.js?v=3"></script>
+</body>
+</html>

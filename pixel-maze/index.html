@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Pixel Maze — navigate procedurally generated neon labyrinths with sonar pulses, laser gates, and warp vents.">
+  <title>Pixel Maze — Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+</head>
+
+<body>
+
+  <!-- Animated background from arcade -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="arcade-header">
+      <a href="../" class="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient title-pm">Pixel Maze</h1>
+      <div class="arcade-header__right">
+        <button type="button" class="mute-btn" id="btn-mute" title="Toggle sound (M)" aria-pressed="false"
+          aria-label="Toggle sound">🔊 SFX</button>
+      </div>
+    </header>
+
+    <!-- Live HUD -->
+    <div class="hud" id="hud">
+      <div class="hud__group">
+        <span class="hud__val hud__val--level" id="hud-level">LVL 1 · 8×8</span>
+        <span class="hud__sep" aria-hidden="true">·</span>
+        <span class="hud__item">Steps <strong class="hud__val" id="hud-steps">0</strong></span>
+        <span class="hud__sep" aria-hidden="true">·</span>
+        <span class="hud__val hud__val--time" id="hud-time">0:00</span>
+      </div>
+      <div class="hud__actions">
+        <span class="hud__key hud__key--hidden" id="hud-key">🔒 KEY</span>
+        <button type="button" class="hud__sonar" id="btn-sonar" title="Sonar Pulse (Space)">
+          <span aria-hidden="true">📡</span>
+          <span id="sonar-label">Sonar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Game Container -->
+    <main class="game-container">
+      <canvas id="game-canvas" width="600" height="600"></canvas>
+
+      <!-- Floating Event Toast -->
+      <div class="maze-toast" id="maze-toast" aria-live="polite"></div>
+
+      <!-- Overlays -->
+      <div id="ui-layer" class="ui-layer">
+
+        <!-- Start Screen -->
+        <div id="screen-start" class="screen screen--active">
+          <h2 class="screen__title">Pixel Maze</h2>
+          <p id="start-level-text" class="screen__text">Resume from Level 1</p>
+          <p id="start-stats-text" class="screen__subtext">Cleared: 0 Mazes</p>
+          <div class="overlay-hints" aria-label="Controls">
+            <span class="hint-chip"><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+            <span class="hint-chip"><kbd>Swipe</kbd> / <kbd>Shift</kbd> Glide</span>
+            <span class="hint-chip"><kbd>Space</kbd> Sonar</span>
+            <span class="hint-chip"><kbd>M</kbd> Mute</span>
+          </div>
+          <div class="screen__actions">
+            <button type="button" id="btn-start" class="btn btn--primary">Start Game</button>
+            <button type="button" id="btn-reset" class="btn btn--ghost">Reset Progress</button>
+          </div>
+        </div>
+
+        <!-- Level Complete Screen -->
+        <div id="screen-complete" class="screen">
+          <h2 id="complete-title" class="screen__title">Level Complete!</h2>
+          <p id="complete-level-text" class="screen__text">Ready for Level 2?</p>
+
+          <div class="complete-stats" id="complete-stats">
+            <div class="stat-pill">
+              <span class="stat-pill__label">Time</span>
+              <span class="stat-pill__val" id="stat-time">0:00</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-pill__label">Steps</span>
+              <span class="stat-pill__val" id="stat-steps">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-pill__label">Optimal</span>
+              <span class="stat-pill__val" id="stat-optimal">--</span>
+            </div>
+          </div>
+
+          <div class="best-badge best-badge--hidden" id="stat-best-badge">★ New Personal Best!</div>
+          <p class="unlock-hint unlock-hint--hidden" id="complete-unlock-hint"></p>
+
+          <div class="screen__actions">
+            <button type="button" id="btn-next" class="btn btn--primary">Next Level</button>
+            <button type="button" id="btn-replay" class="btn btn--ghost">Replay Level</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Mobile Touch Controls -->
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="dpad" role="group" aria-label="Maze directional controls">
+        <button type="button" class="dpad-btn dpad-btn--up" data-dir="up" aria-label="Move Up">▲</button>
+        <button type="button" class="dpad-btn dpad-btn--left" data-dir="left" aria-label="Move Left">◀</button>
+        <button type="button" class="dpad-btn dpad-btn--down" data-dir="down" aria-label="Move Down">▼</button>
+        <button type="button" class="dpad-btn dpad-btn--right" data-dir="right" aria-label="Move Right">▶</button>
+      </div>
+      <button type="button" class="mobile-sonar-btn" id="btn-mobile-sonar" aria-label="Trigger Sonar Pulse">
+        <span>📡</span>
+        <span>Sonar</span>
+      </button>
+    </div>
+
+    <!-- Desktop Controls Reminder -->
+    <div class="controls-bar" id="controls-bar">
+      <span class="controls-bar__hint"><kbd>Arrows</kbd> / <kbd>WASD</kbd> Move</span>
+      <span class="controls-bar__sep">·</span>
+      <span class="controls-bar__hint"><kbd>Shift</kbd> + Dir Glide</span>
+      <span class="controls-bar__sep">·</span>
+      <span class="controls-bar__hint"><kbd>Space</kbd> Sonar</span>
+      <span class="controls-bar__sep">·</span>
+      <span class="controls-bar__hint"><kbd>R</kbd> Restart</span>
+      <span class="controls-bar__sep">·</span>
+      <span class="controls-bar__hint"><kbd>M</kbd> Mute</span>
+    </div>
+
+  </div>
+
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=3"></script>
+</body>
+
+</html>

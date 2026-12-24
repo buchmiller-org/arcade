@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Quantum Checkers — Arcade</title>
+  <meta name="description"
+    content="Quantum Checkers — neon checkers with entangled α/β/γ piece pairs, safe-range quantum teleports, forced multi-jump chains, and a 3-tier AI opponent.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Animated background from styles.css -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+  <div class="orb orb--3" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+    <header class="arcade-header">
+      <a href="../" class="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient title-qc">Quantum Checkers</h1>
+      <div class="arcade-header__right">
+        <button type="button" class="header-btn" id="rules-btn" title="Quick rules (?)" aria-label="Quantum Checkers rules">? Rules</button>
+        <button type="button" class="header-btn mute-btn" id="mute-btn" title="Toggle sound (M)" aria-pressed="false" aria-label="Mute audio">🔊 SFX</button>
+        <button type="button" class="restart-btn" id="restart-btn" title="New game (N)">New Game</button>
+      </div>
+    </header>
+
+    <main class="game-container">
+      <div class="game-header">
+        <div class="player-panel player-panel--p2" id="panel-2">
+          <div class="player-name" id="p2-name">Magenta · Novice AI</div>
+          <div class="player-stats"><span id="p2-count">12</span> pieces</div>
+          <button type="button" class="teleport-btn" id="tp-btn-2">Teleports: 2</button>
+          <span class="ai-thinking" id="p2-thinking" hidden>thinking…</span>
+        </div>
+
+        <div class="player-panel player-panel--p1 active" id="panel-1">
+          <div class="player-name" id="p1-name">Blue · You</div>
+          <div class="player-stats"><span id="p1-count">12</span> pieces</div>
+          <button type="button" class="teleport-btn" id="tp-btn-1">Teleports: 2</button>
+        </div>
+      </div>
+
+      <div class="status-line" id="status" role="status" aria-live="polite"></div>
+
+      <div class="board-wrapper">
+        <div class="board-stage" id="board-stage">
+          <div class="board" id="board" role="grid" aria-label="Quantum Checkers board"></div>
+          <svg class="tether-layer" id="tether-layer" viewBox="0 0 8 8" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <div class="toast" id="toast" hidden></div>
+        <div class="setup-modal" id="setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+          <h2 id="setup-title">Quantum Checkers</h2>
+          <p class="setup-sub" id="setup-sub">Choose your opponent to begin</p>
+          <div class="setup-options" id="setup-options" role="radiogroup" aria-label="Opponent selection">
+            <button type="button" class="setup-option" data-seat="novice" role="radio" aria-checked="true">
+              <strong>Novice AI</strong>
+              <span>Beginner friendly</span>
+              <small class="setup-record" id="record-novice"></small>
+            </button>
+            <button type="button" class="setup-option" data-seat="tactical" role="radio" aria-checked="false">
+              <strong>Tactical AI</strong>
+              <span>Balanced challenge</span>
+              <small class="setup-record" id="record-tactical"></small>
+            </button>
+            <button type="button" class="setup-option" data-seat="ace" role="radio" aria-checked="false">
+              <strong>Ace AI</strong>
+              <span>Deep tactical search</span>
+              <small class="setup-record" id="record-ace"></small>
+            </button>
+            <button type="button" class="setup-option" data-seat="human" role="radio" aria-checked="false">
+              <strong>2-Player Local</strong>
+              <span>Pass &amp; play</span>
+            </button>
+          </div>
+          <div class="setup-actions">
+            <button type="button" class="setup-primary-btn" id="setup-start-btn">Start Match</button>
+            <button type="button" class="setup-secondary-btn" id="setup-resume-btn" hidden>Resume</button>
+          </div>
+        </div>
+        <div class="game-over-modal" id="game-over">
+          <h2 id="winner-text">Player 1 Wins!</h2>
+          <p id="winner-sub"></p>
+          <p class="winner-record" id="winner-record" hidden></p>
+          <div class="modal-actions">
+            <button type="button" class="setup-primary-btn" id="play-again-btn">Play Again</button>
+            <button type="button" class="setup-secondary-btn" id="change-mode-btn">Change Mode</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint rules-strip">
+        <b>α β γ</b> entangled twins: capture one and its twin is crowned (or gains a teleport if already a king) · Captures are mandatory and chains must finish · Teleport: one charge, a safe square within 3, never onto the crown row · <kbd>T</kbd> teleport · <kbd>M</kbd> mute · <kbd>Esc</kbd> cancel · <kbd>N</kbd> new game
+      </p>
+    </main>
+
+    <div class="rules-modal" id="rules-modal" hidden>
+      <div class="rules-modal__card" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+        <div class="rules-modal__header">
+          <h2 id="rules-title">Quantum Checkers Rules</h2>
+          <button type="button" class="header-btn" id="rules-close-btn" aria-label="Close rules">✕</button>
+        </div>
+        <ul class="rules-list">
+          <li><strong>Entangled Twins (α, β, γ):</strong> Three cross-color pairs start linked. Capturing an entangled piece collapses the link — its surviving twin is immediately crowned (or grants +1 teleport charge if already a king).</li>
+          <li><strong>Mandatory Captures &amp; Chains:</strong> If any jump is available, you must capture. Multi-jump chains lock to the active jumping piece until all follow-up jumps finish (or the piece crowns).</li>
+          <li><strong>Safe Quantum Teleports (T):</strong> Spend 1 teleport charge to warp a piece onto any empty dark square within 3 squares — never onto the crown row and never onto a square where it can be jumped immediately.</li>
+          <li><strong>Controls &amp; Shortcuts:</strong> Click or tap squares to move · <kbd>T</kbd> teleport · <kbd>M</kbd> mute SFX · <kbd>?</kbd> rules · <kbd>Esc</kbd> cancel · <kbd>N</kbd> new match.</li>
+        </ul>
+        <button type="button" class="setup-primary-btn" id="rules-ok-btn">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./rules.js"></script>
+  <script src="./ai.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+
+</html>

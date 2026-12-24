@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Tower Surge — build and upgrade neon defense towers across 3 tactical sectors to hold off endless waves of glitch enemies. Play free in your browser.">
+  <title>Tower Surge — Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+  <!-- Shared animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+
+  <div class="game-page">
+
+    <header class="arcade-header">
+      <a href="../" class="back-link" id="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient title-ts">Tower Surge</h1>
+      <div class="arcade-header__right">
+        <button type="button" class="header-btn" id="btn-sectors" title="Switch Sector / Operation" hidden>Sectors</button>
+        <button type="button" class="header-btn header-btn--mute" id="btn-mute" title="Toggle audio (M)" aria-pressed="false" aria-label="Toggle audio">🔊 SFX</button>
+      </div>
+    </header>
+
+    <!-- HUD -->
+    <div class="hud" id="hud">
+      <div class="hud__item">
+        <span class="hud__label">Sector</span>
+        <span class="hud__value hud__value--sector" id="hud-sector">Serpentine</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">Wave</span>
+        <span class="hud__value" id="hud-wave">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">Credits</span>
+        <span class="hud__value hud__value--credits" id="hud-credits">150</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">Core HP</span>
+        <span class="hud__value hud__value--hp" id="hud-hp">20</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">Score</span>
+        <span class="hud__value" id="hud-score">0</span>
+      </div>
+      <div class="hud__item">
+        <span class="hud__label">Best</span>
+        <span class="hud__value hud__value--best" id="hud-best">0</span>
+      </div>
+    </div>
+
+    <!-- Game Canvas -->
+    <div class="canvas-wrap">
+      <canvas id="game-canvas"></canvas>
+      <div class="wave-banner" id="wave-banner"></div>
+    </div>
+
+    <!-- Tower Selection Bar + Wave Controls -->
+    <div class="tower-bar" id="tower-bar">
+      <button type="button" class="tower-btn" data-type="pulse" id="btn-tower-pulse">
+        <span class="tower-btn__icon"
+          style="background: linear-gradient(135deg, #06d6a0, #38bdf8); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); border-radius: 0;"></span>
+        <span class="tower-btn__name">Pulse</span>
+        <span class="tower-btn__cost">50 ¢</span>
+        <span class="tower-btn__key">1</span>
+      </button>
+      <button type="button" class="tower-btn" data-type="spark" id="btn-tower-spark">
+        <span class="tower-btn__icon"
+          style="background: linear-gradient(135deg, #facc15, #fb923c); border-radius: 2px; transform: rotate(45deg); width: 18px; height: 18px;"></span>
+        <span class="tower-btn__name">Spark</span>
+        <span class="tower-btn__cost">30 ¢</span>
+        <span class="tower-btn__key">2</span>
+      </button>
+      <button type="button" class="tower-btn" data-type="nova" id="btn-tower-nova">
+        <span class="tower-btn__icon"
+          style="background: linear-gradient(135deg, #f472b6, #a855f7); border-radius: 50%;"></span>
+        <span class="tower-btn__name">Nova</span>
+        <span class="tower-btn__cost">100 ¢</span>
+        <span class="tower-btn__key">3</span>
+      </button>
+      <button type="button" class="tower-btn" data-type="cryo" id="btn-tower-cryo">
+        <span class="tower-btn__icon tower-btn__icon--cryo"></span>
+        <span class="tower-btn__name">Cryo</span>
+        <span class="tower-btn__cost">65 ¢</span>
+        <span class="tower-btn__key">4</span>
+      </button>
+
+      <!-- Inline control hints -->
+      <div class="control-hints-inline">
+        <span class="hint-chip">Click to place</span>
+        <span class="hint-chip">R-Click / Esc cancel</span>
+      </div>
+
+      <div class="wave-controls">
+        <button type="button" class="ctrl-toggle" id="btn-speed" title="Toggle speed 1×/2× (F)" aria-pressed="false">1×</button>
+        <button type="button" class="ctrl-toggle" id="btn-auto-wave" title="Auto-send next wave (A)" aria-pressed="false">Auto</button>
+        <button type="button" class="wave-btn" id="btn-next-wave" disabled>
+          <span class="wave-btn__text" id="wave-btn-label">Send Wave 1</span>
+          <span class="wave-btn__chips" id="wave-preview-chips"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tower Info Panel -->
+    <div class="tower-info" id="tower-info" hidden>
+      <span class="tower-info__name" id="info-name">Pulse Tower</span>
+      <div class="tower-info__stats">
+        <div class="tower-info__stat" id="info-level-wrap">
+          <span class="tower-info__stat-label">Lvl</span>
+          <span class="tower-info__stat-value" id="info-level">1</span>
+        </div>
+        <div class="tower-info__stat">
+          <span class="tower-info__stat-label">Dmg</span>
+          <span class="tower-info__stat-value" id="info-dmg">18</span>
+        </div>
+        <div class="tower-info__stat">
+          <span class="tower-info__stat-label">Range</span>
+          <span class="tower-info__stat-value" id="info-range">3.0</span>
+        </div>
+        <div class="tower-info__stat">
+          <span class="tower-info__stat-label">Rate</span>
+          <span class="tower-info__stat-value" id="info-rate">1.2/s</span>
+        </div>
+        <div class="tower-info__stat" id="info-slow-wrap" hidden>
+          <span class="tower-info__stat-label">Slow</span>
+          <span class="tower-info__stat-value" id="info-slow">45%</span>
+        </div>
+        <div class="tower-info__stat" id="info-total-dmg-wrap" hidden>
+          <span class="tower-info__stat-label">Total</span>
+          <span class="tower-info__stat-value" id="info-total-dmg">0</span>
+        </div>
+      </div>
+
+      <div class="tower-info__targeting" id="info-targeting" hidden>
+        <span class="tower-info__stat-label">Target</span>
+        <div class="target-pills" role="group" aria-label="Target priority">
+          <button type="button" class="target-pill target-pill--active" data-target="first">First</button>
+          <button type="button" class="target-pill" data-target="strong">Strong</button>
+          <button type="button" class="target-pill" data-target="close">Close</button>
+        </div>
+      </div>
+
+      <div class="info-actions" id="info-actions">
+        <button type="button" class="btn-action btn-action--upgrade" id="btn-upgrade">Upgrade <span id="upgrade-cost">30</span>
+          ¢</button>
+        <button type="button" class="btn-action btn-action--sell" id="btn-sell">Sell <span id="sell-value">30</span> ¢</button>
+      </div>
+    </div>
+
+    <!-- Enemy Codex (collapsible) -->
+    <details class="enemy-codex" id="enemy-codex">
+      <summary class="enemy-codex__toggle">Enemy Intel ▸</summary>
+      <div class="enemy-codex__grid">
+        <div class="codex-entry">
+          <span class="codex-shape codex-shape--glitch"></span>
+          <div class="codex-info">
+            <span class="codex-name" style="color:#ef4444;">Glitch</span>
+            <span class="codex-desc">Balanced. Medium HP &amp; speed.</span>
+          </div>
+        </div>
+        <div class="codex-entry">
+          <span class="codex-shape codex-shape--swarm"></span>
+          <div class="codex-info">
+            <span class="codex-name" style="color:#fb923c;">Swarm</span>
+            <span class="codex-desc">Low HP, fast, comes in packs.</span>
+          </div>
+        </div>
+        <div class="codex-entry">
+          <span class="codex-shape codex-shape--titan"></span>
+          <div class="codex-info">
+            <span class="codex-name" style="color:#d946ef;">Titan</span>
+            <span class="codex-desc">High HP boss, slow, high reward.</span>
+          </div>
+        </div>
+        <div class="codex-entry">
+          <span class="codex-shape codex-shape--phantom"></span>
+          <div class="codex-info">
+            <span class="codex-name" style="color:#a855f7;">Phantom</span>
+            <span class="codex-desc">Medium HP, very fast.</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Title Screen -->
+    <div class="screen screen--active" id="screen-title">
+      <div class="overlay__bg"></div>
+      <div class="overlay__content title-screen">
+        <a href="../" class="overlay-back-link">← Back to Arcade</a>
+        <div class="title-art" aria-hidden="true">
+          <div class="title-tower title-tower--1"></div>
+          <div class="title-tower title-tower--2"></div>
+          <div class="title-tower title-tower--3"></div>
+          <div class="title-shield"></div>
+        </div>
+        <h2 class="overlay__title">Tower Surge</h2>
+        <p class="overlay__subtitle">Build neon defense towers.<br>Hold the line against waves of glitch enemies.</p>
+
+        <!-- Resume Saved Operation (shown only when a save exists) -->
+        <div class="resume-section" id="resume-section" hidden>
+          <button type="button" class="btn--primary btn--resume" id="btn-resume">Resume Wave 1</button>
+          <p class="resume-meta" id="resume-meta"></p>
+        </div>
+
+        <!-- New Operation Sector Selection (always accessible) -->
+        <div class="sector-section" id="sector-section">
+          <span class="sector-section__label">New Operation — Select Sector</span>
+          <div class="sector-grid" id="sector-grid">
+            <button type="button" class="sector-card sector-card--selected" data-map="serpentine">
+              <svg class="sector-card__svg" viewBox="0 0 160 100" aria-hidden="true">
+                <polyline points="0,25 35,25 35,85 75,85 75,15 125,15 125,85 160,85" fill="none" stroke="#06d6a0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="8" cy="25" r="4" fill="#06d6a0" />
+                <circle cx="152" cy="85" r="4.5" fill="#ef4444" />
+              </svg>
+              <span class="sector-card__name">Serpentine Core</span>
+              <span class="sector-card__diff">Standard</span>
+              <span class="sector-card__best">Best: <strong id="best-serpentine">0</strong></span>
+            </button>
+            <button type="button" class="sector-card" data-map="switchback">
+              <svg class="sector-card__svg" viewBox="0 0 160 100" aria-hidden="true">
+                <polyline points="0,15 115,15 115,45 45,45 45,75 160,75" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="8" cy="15" r="4" fill="#06d6a0" />
+                <circle cx="152" cy="75" r="4.5" fill="#ef4444" />
+              </svg>
+              <span class="sector-card__name">Dual Switchback</span>
+              <span class="sector-card__diff">Tactical</span>
+              <span class="sector-card__best">Best: <strong id="best-switchback">0</strong></span>
+            </button>
+            <button type="button" class="sector-card" data-map="spiral">
+              <svg class="sector-card__svg" viewBox="0 0 160 100" aria-hidden="true">
+                <polyline points="0,25 135,25 135,85 25,85 25,55 85,55" fill="none" stroke="#a855f7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="8" cy="25" r="4" fill="#06d6a0" />
+                <circle cx="85" cy="55" r="4.5" fill="#ef4444" />
+              </svg>
+              <span class="sector-card__name">Spiral Conduit</span>
+              <span class="sector-card__diff">Intense</span>
+              <span class="sector-card__best">Best: <strong id="best-spiral">0</strong></span>
+            </button>
+          </div>
+          <button type="button" class="btn--primary" id="btn-start">Deploy Defenses</button>
+        </div>
+
+        <div class="title-hints">
+          <span class="control-hint">Keys 1–4 Towers</span>
+          <span class="control-hint">Space Wave · F 2×</span>
+          <span class="control-hint">M Audio · Esc Cancel</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div class="screen" id="screen-gameover">
+      <div class="overlay__bg"></div>
+      <div class="overlay__content">
+        <a href="../" class="overlay-back-link">← Back to Arcade</a>
+        <h2 class="overlay__title overlay__title--fail">Core Breach</h2>
+        <p class="overlay__subtitle">The glitch entities have overrun your defenses...</p>
+        <div class="gameover-stats">
+          <div class="stat-row"><span>Sector</span><span id="go-map">Serpentine Core</span></div>
+          <div class="stat-row"><span>Final Score</span><span id="go-score">0</span></div>
+          <div class="stat-row"><span>Waves Survived</span><span id="go-wave">0</span></div>
+          <div class="stat-row"><span>Enemies Destroyed</span><span id="go-kills">0</span></div>
+          <div class="stat-row"><span>Sector Best</span><span id="go-best">0</span></div>
+        </div>
+        <div class="gameover-actions">
+          <button type="button" class="btn--primary" id="btn-retry">Reinitialize</button>
+          <button type="button" class="btn--secondary" id="btn-change-map">Change Sector</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Game Scripts (order matters: map → entities → waves → audio → renderer → game) -->
+  <script src="map.js?v=2"></script>
+  <script src="entities.js?v=2"></script>
+  <script src="waves.js?v=2"></script>
+  <script src="audio.js?v=1"></script>
+  <script src="renderer.js?v=2"></script>
+  <script src="game.js?v=2"></script>
+
+</body>
+
+</html>

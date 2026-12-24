@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The Arcade — a collection of retro neon browser games.">
+  <title>The Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="landing.css?v=12">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+</head>
+
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+  <div class="orb orb--3" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+
+    <div style="width: 100%; max-width: 1100px; padding-top: 32px; z-index: 10;">
+      <a href="/" class="back-link">← Home</a>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header" id="site-header">
+      <div class="header-icon">
+        <div class="joystick" aria-hidden="true">
+          <div class="joystick__knob"></div>
+          <div class="joystick__stick"></div>
+          <div class="joystick__base"></div>
+        </div>
+      </div>
+      <h1 class="site-title">The Arcade</h1>
+      <p class="site-subtitle">Retro neon browser games</p>
+    </header>
+
+    <!-- Games Grid -->
+    <main>
+      <section class="games-grid" id="games-grid" aria-label="Games">
+
+        <!-- Gravity Drop -->
+        <a href="gravity-drop/" class="game-card" id="card-gravity-drop">
+          <div class="game-card__thumb game-card__thumb--gravity">
+            <svg class="gd-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="gd-well-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.58" />
+                  <stop offset="55%" stop-color="#a855f7" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="gd-orb-grad" cx="35%" cy="30%" r="68%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="38%" stop-color="#e9d5ff" />
+                  <stop offset="75%" stop-color="#a855f7" />
+                  <stop offset="100%" stop-color="#6b21a8" />
+                </radialGradient>
+                <linearGradient id="gd-shear-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                  <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="gd-trail-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                  <stop offset="55%" stop-color="#a855f7" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#facc15" />
+                </linearGradient>
+                <radialGradient id="gd-graze-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#facc15" stop-opacity="0.7" />
+                  <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.25" />
+                  <stop offset="100%" stop-color="#facc15" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Vertical deep-space shaft lines & depth ticks -->
+              <g stroke="#a855f7" stroke-opacity="0.09" stroke-width="1">
+                <line x1="48" y1="6" x2="48" y2="154" />
+                <line x1="84" y1="6" x2="84" y2="154" />
+                <line x1="120" y1="6" x2="120" y2="154" />
+                <line x1="156" y1="6" x2="156" y2="154" />
+                <line x1="192" y1="6" x2="192" y2="154" />
+                <line x1="20" y1="40" x2="220" y2="40" />
+                <line x1="20" y1="80" x2="220" y2="80" />
+                <line x1="20" y1="120" x2="220" y2="120" />
+              </g>
+
+              <!-- Edge Risk-Dive speed lines -->
+              <g stroke="#38bdf8" stroke-opacity="0.38" stroke-width="1.3" stroke-linecap="round">
+                <line x1="20" y1="18" x2="20" y2="42" />
+                <line x1="26" y1="96" x2="26" y2="128" />
+                <line x1="218" y1="26" x2="218" y2="56" />
+                <line x1="212" y1="104" x2="212" y2="132" />
+              </g>
+
+              <!-- Gravity Shear Stream band -->
+              <rect x="16" y="42" width="208" height="28" fill="url(#gd-shear-grad)" />
+              <line x1="16" y1="44" x2="224" y2="44" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="16" y1="68" x2="224" y2="68" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="4 4" />
+              <g class="gd-shear-chevrons" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 46 51 L 52 56 L 46 61" />
+                <path d="M 56 51 L 62 56 L 56 61" />
+                <path d="M 176 51 L 182 56 L 176 61" />
+                <path d="M 186 51 L 192 56 L 186 61" />
+              </g>
+
+              <!-- Singularity Core + concentric gravity rings -->
+              <circle class="gd-well-aura" cx="164" cy="96" r="32" fill="url(#gd-well-glow)" />
+              <circle cx="164" cy="96" r="24" fill="none" stroke="#a855f7" stroke-opacity="0.28" stroke-width="1.1" stroke-dasharray="3 4" />
+              <circle cx="164" cy="96" r="15" fill="none" stroke="#d8b4fe" stroke-opacity="0.45" stroke-width="1.1" />
+              <circle cx="164" cy="96" r="7.5" fill="#090514" stroke="#d8b4fe" stroke-width="1.8" />
+              <circle cx="164" cy="96" r="2.5" fill="#ffffff" />
+
+              <!-- Row 1 Barrier (Cyan) -->
+              <rect x="20" y="24" width="68" height="6" rx="3" fill="#06d6a0" />
+              <rect x="132" y="24" width="88" height="6" rx="3" fill="#06d6a0" />
+              <circle cx="88" cy="27" r="2.6" fill="#ffffff" />
+              <circle cx="132" cy="27" r="2.6" fill="#ffffff" />
+
+              <!-- Row 2 Sliding Phase Gate (Pink + Gold beacons) -->
+              <line x1="68" y1="84" x2="156" y2="84" stroke="#facc15" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 3" />
+              <rect x="20" y="81" width="60" height="6" rx="3" fill="#f472b6" />
+              <rect x="128" y="81" width="92" height="6" rx="3" fill="#f472b6" />
+              <circle cx="80" cy="84" r="3" fill="#facc15" />
+              <circle cx="128" cy="84" r="3" fill="#facc15" />
+
+              <!-- Row 3 Barrier (Blue) -->
+              <rect x="20" y="136" width="96" height="6" rx="3" fill="#38bdf8" />
+              <rect x="164" y="136" width="56" height="6" rx="3" fill="#38bdf8" />
+              <circle cx="116" cy="139" r="2.6" fill="#ffffff" />
+              <circle cx="164" cy="139" r="2.6" fill="#ffffff" />
+
+              <!-- Curved gravity-bent dive trajectory -->
+              <path d="M 108 12 Q 112 46, 94 74 T 134 126" fill="none" stroke="url(#gd-trail-grad)" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round" />
+              <path class="gd-trail-line" d="M 108 12 Q 112 46, 94 74 T 134 126" fill="none" stroke="url(#gd-trail-grad)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" />
+
+              <!-- Near-Miss Graze flash at Row 2 gate lip -->
+              <circle cx="82" cy="84" r="14" fill="url(#gd-graze-glow)" />
+              <circle cx="86" cy="78" r="1.6" fill="#facc15" />
+              <circle cx="77" cy="90" r="1.4" fill="#38bdf8" />
+              <circle cx="91" cy="89" r="1.3" fill="#ffffff" />
+
+              <!-- Falling Orb (Risk-Dive glow) -->
+              <g class="gd-orb-hero">
+                <circle cx="134" cy="121" r="13" fill="#38bdf8" fill-opacity="0.22" />
+                <ellipse cx="134" cy="121" rx="8.2" ry="9.6" fill="url(#gd-orb-grad)" stroke="#f3e8ff" stroke-width="1.2" />
+                <circle cx="131.5" cy="117.5" r="2.3" fill="#ffffff" fill-opacity="0.9" />
+              </g>
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Gravity Drop</h2>
+            <p class="game-card__desc">Guide a falling orb through gravity shear, singularities, and shifting phase gates.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Neon Snake -->
+        <a href="neon-snake/" class="game-card" id="card-neon-snake">
+          <div class="game-card__thumb game-card__thumb--snake">
+            <svg class="ns-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="ns-portal-cyan" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                  <stop offset="38%" stop-color="#38bdf8" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="ns-portal-violet" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                  <stop offset="38%" stop-color="#a855f7" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="ns-food-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f472b6" stop-opacity="0.65" />
+                  <stop offset="55%" stop-color="#f472b6" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <!-- Subtle arena grid -->
+              <g stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1">
+                <line x1="24" y1="12" x2="24" y2="148" />
+                <line x1="48" y1="12" x2="48" y2="148" />
+                <line x1="72" y1="12" x2="72" y2="148" />
+                <line x1="96" y1="12" x2="96" y2="148" />
+                <line x1="120" y1="12" x2="120" y2="148" />
+                <line x1="144" y1="12" x2="144" y2="148" />
+                <line x1="168" y1="12" x2="168" y2="148" />
+                <line x1="192" y1="12" x2="192" y2="148" />
+                <line x1="216" y1="12" x2="216" y2="148" />
+                <line x1="12" y1="16" x2="228" y2="16" />
+                <line x1="12" y1="40" x2="228" y2="40" />
+                <line x1="12" y1="64" x2="228" y2="64" />
+                <line x1="12" y1="88" x2="228" y2="88" />
+                <line x1="12" y1="112" x2="228" y2="112" />
+                <line x1="12" y1="136" x2="228" y2="136" />
+              </g>
+              <!-- Linked warp portals -->
+              <circle cx="48" cy="40" r="19" fill="url(#ns-portal-cyan)" />
+              <circle class="ns-portal-ring" cx="48" cy="40" r="12" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 4" />
+              <circle cx="48" cy="40" r="6.5" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.2" stroke-dasharray="3 3" />
+              <circle cx="196" cy="116" r="19" fill="url(#ns-portal-violet)" />
+              <circle class="ns-portal-ring ns-portal-ring--alt" cx="196" cy="116" r="12" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="5 4" />
+              <circle cx="196" cy="116" r="6.5" fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="1.2" stroke-dasharray="3 3" />
+              <!-- Overclock Gold diamond orb + radial gauge -->
+              <circle cx="154" cy="114" r="11.5" fill="none" stroke="#facc15" stroke-opacity="0.24" stroke-width="1.8" />
+              <path d="M 154 102.5 A 11.5 11.5 0 1 1 143 117.5" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" />
+              <polygon class="ns-gold-orb" points="154,106 161,114 154,122 147,114" fill="#facc15" />
+              <circle cx="154" cy="114" r="2.2" fill="#ffffff" />
+              <!-- Pulsing pink food orb -->
+              <g class="ns-food-orb">
+                <circle cx="190" cy="58" r="17" fill="url(#ns-food-glow)" />
+                <circle cx="190" cy="58" r="7.5" fill="#f472b6" />
+                <circle cx="187.5" cy="55.5" r="2.2" fill="#ffffff" fill-opacity="0.9" />
+              </g>
+              <!-- Segmented neon snake -->
+              <rect x="62" y="102" width="20" height="20" rx="5" fill="#16a34a" fill-opacity="0.9" />
+              <rect x="86" y="102" width="20" height="20" rx="5" fill="#22c55e" fill-opacity="0.92" />
+              <rect x="110" y="102" width="20" height="20" rx="5" fill="#10b981" fill-opacity="0.95" />
+              <rect x="110" y="78" width="20" height="20" rx="5" fill="#05d69a" />
+              <rect x="110" y="54" width="20" height="20" rx="5" fill="#06d6a0" />
+              <!-- Head + Phase Shield ring -->
+              <circle class="ns-shield-ring" cx="144" cy="64" r="16.5" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="5 3.5" />
+              <rect class="ns-head" x="134" y="54" width="20" height="20" rx="5.5" fill="#2ef2be" />
+              <circle cx="147.5" cy="59.8" r="2.1" fill="#070a13" />
+              <circle cx="147.5" cy="68.2" r="2.1" fill="#070a13" />
+              <circle cx="146.9" cy="59.2" r="0.7" fill="#ffffff" />
+              <circle cx="146.9" cy="67.6" r="0.7" fill="#ffffff" />
+              <!-- Synth beat pulse bars -->
+              <g class="ns-beat-bars" opacity="0.85">
+                <rect x="18" y="132" width="3.5" height="12" rx="1.75" fill="#06d6a0" />
+                <rect x="24" y="126" width="3.5" height="18" rx="1.75" fill="#38bdf8" />
+                <rect x="30" y="129" width="3.5" height="15" rx="1.75" fill="#a855f7" />
+                <rect x="36" y="135" width="3.5" height="9" rx="1.75" fill="#f472b6" />
+              </g>
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Neon Snake</h2>
+            <p class="game-card__desc">Classic snake reimagined with neon visuals and pulsing beats.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Pixel Maze -->
+        <a href="pixel-maze/" class="game-card" id="card-pixel-maze">
+          <div class="game-card__thumb game-card__thumb--maze">
+            <svg class="pm-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="pm-sonar-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+                  <stop offset="60%" stop-color="#06d6a0" stop-opacity="0.1" />
+                  <stop offset="100%" stop-color="#0a1628" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="pm-exit-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f472b6" stop-opacity="0.65" />
+                  <stop offset="60%" stop-color="#f472b6" stop-opacity="0.15" />
+                  <stop offset="100%" stop-color="#f472b6" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="pm-warp-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Subtle cavern cell grid (7x5: x=36..204, y=20..140, 24px per cell) -->
+              <g stroke="#38bdf8" stroke-opacity="0.07" stroke-width="1">
+                <line x1="60" y1="20" x2="60" y2="140" />
+                <line x1="84" y1="20" x2="84" y2="140" />
+                <line x1="108" y1="20" x2="108" y2="140" />
+                <line x1="132" y1="20" x2="132" y2="140" />
+                <line x1="156" y1="20" x2="156" y2="140" />
+                <line x1="180" y1="20" x2="180" y2="140" />
+                <line x1="36" y1="44" x2="204" y2="44" />
+                <line x1="36" y1="68" x2="204" y2="68" />
+                <line x1="36" y1="92" x2="204" y2="92" />
+                <line x1="36" y1="116" x2="204" y2="116" />
+              </g>
+
+              <!-- Sonar Pulse glow & concentric wave rings around player (cell 1,1 -> 72,56) -->
+              <circle cx="72" cy="56" r="54" fill="url(#pm-sonar-glow)" />
+              <circle class="pm-sonar-ring" cx="72" cy="56" r="28" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="6 4" />
+              <circle class="pm-sonar-ring pm-sonar-ring--outer" cx="72" cy="56" r="46" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.2" stroke-dasharray="8 6" />
+
+              <!-- Ariadne breadcrumb trail from (0,0) -> (1,0) -> (1,1) -->
+              <polyline points="48,32 48,56 72,56" fill="none" stroke="#06d6a0" stroke-opacity="0.45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Linked Warp Vent arc (2,3 -> 4,0 : 96,104 -> 144,32) -->
+              <path class="pm-warp-arc" d="M 96 104 Q 110 56, 144 32" fill="none" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1.4" stroke-dasharray="4 4" />
+
+              <!-- Neon Golden Labyrinth Walls -->
+              <g fill="none" stroke="#facc15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Outer border -->
+                <rect x="36" y="20" width="168" height="120" rx="4" stroke-opacity="0.88" />
+                <!-- Interior walls -->
+                <path d="M 60 20 V 44 H 108 V 68 H 84 V 116" />
+                <path d="M 36 92 H 60" />
+                <path d="M 108 44 H 132 V 20" />
+                <path d="M 132 68 H 180 V 44 H 156" />
+                <path d="M 108 92 H 156 V 140" />
+                <path d="M 132 116 H 108" />
+                <path d="M 180 92 V 116 H 204" />
+              </g>
+
+              <!-- Locked Laser Gate across passage at x=180, y=116..140 -->
+              <line x1="180" y1="119" x2="180" y2="137" stroke="#fb7185" stroke-opacity="0.38" stroke-width="5.5" stroke-linecap="round" />
+              <line x1="180" y1="119" x2="180" y2="137" stroke="#fb7185" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="180" cy="119" r="1.8" fill="#ffe4e6" />
+              <circle cx="180" cy="137" r="1.8" fill="#ffe4e6" />
+
+              <!-- Linked Warp Vents (Violet) -->
+              <g>
+                <circle cx="96" cy="104" r="11" fill="url(#pm-warp-glow)" />
+                <circle cx="96" cy="104" r="6.8" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4 3" />
+                <circle cx="96" cy="104" r="2.6" fill="#d8b4fe" />
+
+                <circle cx="144" cy="32" r="11" fill="url(#pm-warp-glow)" />
+                <circle cx="144" cy="32" r="6.8" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4 3" />
+                <circle cx="144" cy="32" r="2.6" fill="#d8b4fe" />
+              </g>
+
+              <!-- Cyan Data Keycard diamond at (5,2 -> 168,80) -->
+              <g>
+                <circle cx="168" cy="80" r="9" fill="#38bdf8" fill-opacity="0.2" />
+                <polygon points="168,73 174,80 168,87 162,80" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1" />
+              </g>
+
+              <!-- Player Core at (1,1 -> 72,56) -->
+              <g class="pm-player-core">
+                <circle cx="72" cy="56" r="11" fill="#06d6a0" fill-opacity="0.25" />
+                <rect x="65.5" y="49.5" width="13" height="13" rx="2.5" fill="#06d6a0" />
+                <rect x="69.5" y="53.5" width="5" height="5" rx="1" fill="#d1fae5" />
+              </g>
+
+              <!-- Pulsing Pink Exit Portal at (6,4 -> 192,128) -->
+              <g class="pm-exit-core">
+                <circle cx="192" cy="128" r="14" fill="url(#pm-exit-glow)" />
+                <rect x="184.5" y="120.5" width="15" height="15" rx="3" fill="#f472b6" />
+                <rect x="189" y="125" width="6" height="6" rx="1.2" fill="#ffffff" fill-opacity="0.75" />
+              </g>
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Pixel Maze</h2>
+            <p class="game-card__desc">Navigate glowing labyrinths with sonar pulses, laser gates, and warp vents.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Quantum Checkers -->
+        <a href="quantum-checkers/" class="game-card" id="card-quantum-checkers">
+          <div class="game-card__thumb game-card__thumb--quantum">
+            <svg class="qc-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="qc-aura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.24" />
+                  <stop offset="55%" stop-color="#d946ef" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="qc-tether-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#d946ef" />
+                </linearGradient>
+                <linearGradient id="qc-warp-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#06d6a0" />
+                </linearGradient>
+                <radialGradient id="qc-blue-disc" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#bae6fd" />
+                  <stop offset="55%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#0284c7" />
+                </radialGradient>
+                <radialGradient id="qc-mag-disc" cx="35%" cy="30%" r="65%">
+                  <stop offset="0%" stop-color="#f5d0fe" />
+                  <stop offset="55%" stop-color="#d946ef" />
+                  <stop offset="100%" stop-color="#86198f" />
+                </radialGradient>
+              </defs>
+
+              <!-- Ambient quantum field glow -->
+              <ellipse cx="120" cy="84" rx="92" ry="58" fill="url(#qc-aura)" />
+
+              <!-- Perspective neon checkerboard -->
+              <g>
+                <polygon points="58,28 182,28 214,134 26,134" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.3" />
+                <!-- Dark tiles (4x4 perspective rows) -->
+                <polygon points="89,28 120,28 120,49 84,49" fill="#1e293b" />
+                <polygon points="151,28 182,28 190,49 155,49" fill="#1e293b" />
+                <polygon points="48,49 84,49 78,73 40,73" fill="#1e293b" />
+                <polygon points="120,49 155,49 158,73 120,73" fill="#1e293b" />
+                <polygon points="78,73 120,73 120,101 72,101" fill="#1e293b" />
+                <polygon points="158,73 197,73 205,101 161,101" fill="#1e293b" />
+                <polygon points="32,101 72,101 64,134 26,134" fill="#1e293b" />
+                <polygon points="120,101 161,101 166,134 120,134" fill="#1e293b" />
+                <!-- Subtle inner grid lines -->
+                <g stroke="#38bdf8" stroke-opacity="0.16" stroke-width="0.8">
+                  <line x1="48" y1="49" x2="190" y2="49" />
+                  <line x1="40" y1="73" x2="197" y2="73" />
+                  <line x1="32" y1="101" x2="205" y2="101" />
+                  <line x1="89" y1="28" x2="64" y2="134" />
+                  <line x1="120" y1="28" x2="120" y2="134" />
+                  <line x1="151" y1="28" x2="166" y2="134" />
+                </g>
+              </g>
+
+              <!-- Entangled γ tether (Blue King <-> Magenta disc) -->
+              <path d="M 60 61 Q 112 40, 173 39" fill="none" stroke="url(#qc-tether-grad)" stroke-opacity="0.22" stroke-width="4.5" stroke-linecap="round" />
+              <path class="qc-tether-line" d="M 60 61 Q 112 40, 173 39" fill="none" stroke="url(#qc-tether-grad)" stroke-opacity="0.72" stroke-width="1.3" stroke-dasharray="4 4" stroke-linecap="round" />
+
+              <!-- Entangled α tether (Blue disc <-> Magenta disc) -->
+              <path d="M 52 117 Q 108 112, 138 61" fill="none" stroke="url(#qc-tether-grad)" stroke-opacity="0.28" stroke-width="5.5" stroke-linecap="round" />
+              <path class="qc-tether-line" d="M 52 117 Q 108 112, 138 61" fill="none" stroke="url(#qc-tether-grad)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" />
+
+              <!-- Teleport warp arc & destination pulse ring -->
+              <ellipse cx="97" cy="87" rx="11" ry="6.5" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 2" />
+              <path d="M 97 85 Q 134 45, 183 87" fill="none" stroke="url(#qc-warp-grad)" stroke-opacity="0.28" stroke-width="5" stroke-linecap="round" />
+              <path class="qc-tether-line" d="M 97 85 Q 134 45, 183 87" fill="none" stroke="url(#qc-warp-grad)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" />
+              <ellipse class="qc-warp-ring" cx="183" cy="87" rx="14" ry="8" fill="rgba(6, 214, 160, 0.14)" stroke="#06d6a0" stroke-width="2" />
+
+              <!-- Warp spark particles -->
+              <circle cx="144" cy="59" r="1.8" fill="#38bdf8" />
+              <circle cx="163" cy="68" r="1.5" fill="#06d6a0" />
+              <circle cx="177" cy="79" r="1.3" fill="#ffffff" />
+
+              <!-- Entangled γ Blue King (top-left) -->
+              <g>
+                <ellipse cx="60" cy="61" rx="11.5" ry="7" fill="url(#qc-blue-disc)" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="1" />
+                <ellipse cx="60" cy="61" rx="4.5" ry="2.7" fill="#ffffff" fill-opacity="0.92" />
+                <circle cx="70" cy="54" r="5.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="0.9" />
+                <text x="70" y="56.4" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="6.8" font-weight="700">γ</text>
+              </g>
+
+              <!-- Entangled γ Magenta piece (top-right) -->
+              <g>
+                <ellipse cx="173" cy="39" rx="10.5" ry="6.2" fill="url(#qc-mag-disc)" stroke="#fae8ff" stroke-opacity="0.7" stroke-width="1" />
+                <circle cx="182" cy="33" r="4.8" fill="#0f172a" stroke="#e2e8f0" stroke-width="0.9" />
+                <text x="182" y="35.3" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="6.5" font-weight="700">γ</text>
+              </g>
+
+              <!-- Entangled α Magenta piece (center-right) -->
+              <g>
+                <ellipse cx="138" cy="61" rx="11" ry="6.6" fill="url(#qc-mag-disc)" stroke="#fae8ff" stroke-opacity="0.75" stroke-width="1" />
+                <circle cx="148" cy="54" r="5.2" fill="#0f172a" stroke="#e2e8f0" stroke-width="0.9" />
+                <text x="148" y="56.3" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="6.8" font-weight="700">α</text>
+              </g>
+
+              <!-- Entangled α Blue piece (bottom-left) -->
+              <g>
+                <ellipse cx="52" cy="117" rx="13" ry="7.8" fill="url(#qc-blue-disc)" stroke="#e0f2fe" stroke-opacity="0.8" stroke-width="1.1" />
+                <circle cx="64" cy="109" r="5.6" fill="#0f172a" stroke="#e2e8f0" stroke-width="0.9" />
+                <text x="64" y="111.5" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="7.2" font-weight="700">α</text>
+              </g>
+
+              <!-- Teleporting Blue piece arriving on target -->
+              <ellipse cx="183" cy="87" rx="11" ry="6.6" fill="url(#qc-blue-disc)" fill-opacity="0.9" stroke="#ffffff" stroke-width="1.2" />
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Quantum Checkers</h2>
+            <p class="game-card__desc">A strategic twist on the classic game featuring teleportation and entangled
+              pieces.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+        <!-- Cyber Pong -->
+        <a href="cyber-pong/" class="game-card" id="card-cyber-pong">
+          <div class="game-card__thumb game-card__thumb--pong">
+            <svg class="cp-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="cp-anomaly-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.55" />
+                  <stop offset="60%" stop-color="#fb923c" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="cp-smash-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#06d6a0" />
+                  <stop offset="48%" stop-color="#fb923c" />
+                  <stop offset="100%" stop-color="#facc15" />
+                </linearGradient>
+              </defs>
+              <!-- Subtle cyber grid -->
+              <g stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1">
+                <line x1="40" y1="14" x2="40" y2="146" />
+                <line x1="80" y1="14" x2="80" y2="146" />
+                <line x1="160" y1="14" x2="160" y2="146" />
+                <line x1="200" y1="14" x2="200" y2="146" />
+                <line x1="8" y1="47" x2="232" y2="47" />
+                <line x1="8" y1="80" x2="232" y2="80" />
+                <line x1="8" y1="113" x2="232" y2="113" />
+              </g>
+              <!-- Top & bottom neon rails -->
+              <line x1="8" y1="14" x2="232" y2="14" stroke="#06d6a0" stroke-opacity="0.55" stroke-width="2" />
+              <line x1="8" y1="146" x2="232" y2="146" stroke="#06d6a0" stroke-opacity="0.55" stroke-width="2" />
+              <!-- Center ring & dashed net -->
+              <circle cx="120" cy="80" r="25" fill="none" stroke="#38bdf8" stroke-opacity="0.18" stroke-width="1.2" />
+              <line x1="120" y1="18" x2="120" y2="142" stroke="#ffffff" stroke-opacity="0.24" stroke-width="1.8" stroke-dasharray="6 6" />
+              <!-- Left Laser Barrier -->
+              <line x1="16" y1="22" x2="16" y2="138" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="6" stroke-linecap="round" />
+              <line class="cp-barrier-line" x1="16" y1="22" x2="16" y2="138" stroke="#7dd3fc" stroke-width="1.8" stroke-dasharray="7 4" stroke-linecap="round" />
+              <circle cx="16" cy="22" r="2.2" fill="#ffffff" />
+              <circle cx="16" cy="138" r="2.2" fill="#ffffff" />
+              <!-- Mid-court Power-Up Anomaly -->
+              <circle class="cp-anomaly-aura" cx="120" cy="80" r="24" fill="url(#cp-anomaly-glow)" />
+              <polygon points="120,66 132,73 132,87 120,94 108,87 108,73" fill="#a855f7" fill-opacity="0.22" stroke="#d8b4fe" stroke-width="1.6" />
+              <path d="M 121 73 L 116 81 L 120 81 L 119 87 L 125 79 L 121 79 Z" fill="#facc15" />
+              <!-- Overcharge Smash & Split Multiball trajectories -->
+              <path d="M 35 66 Q 78 48, 120 80 T 204 72" fill="none" stroke="#fb923c" stroke-opacity="0.26" stroke-width="5.5" stroke-linecap="round" />
+              <path class="cp-trail-line" d="M 35 66 Q 78 48, 120 80 T 204 72" fill="none" stroke="url(#cp-smash-grad)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" />
+              <path d="M 120 80 Q 162 116, 204 102" fill="none" stroke="#a855f7" stroke-opacity="0.26" stroke-width="4.5" stroke-linecap="round" />
+              <path class="cp-trail-line cp-trail-line--alt" d="M 120 80 Q 162 116, 204 102" fill="none" stroke="#d8b4fe" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round" />
+              <!-- Paddles -->
+              <rect x="26" y="46" width="7" height="44" rx="3.5" fill="#06d6a0" />
+              <rect x="28.3" y="52" width="2.4" height="32" rx="1.2" fill="#ffffff" fill-opacity="0.7" />
+              <rect x="207" y="64" width="7" height="44" rx="3.5" fill="#f472b6" />
+              <rect x="209.3" y="70" width="2.4" height="32" rx="1.2" fill="#ffffff" fill-opacity="0.7" />
+              <!-- Glowing balls -->
+              <circle class="cp-ball-smash" cx="174" cy="74" r="4.5" fill="#ffffff" stroke="#fb923c" stroke-width="2" />
+              <circle class="cp-ball-split" cx="176" cy="106" r="3.8" fill="#ffffff" stroke="#a855f7" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Cyber Pong</h2>
+            <p class="game-card__desc">High-speed, physics-based paddle action with neon visuals.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Parallax Runner -->
+        <a href="parallax-runner/" class="game-card" id="card-parallax-runner">
+          <div class="game-card__thumb game-card__thumb--parallax">
+            <svg class="pr-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="pr-moon-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.45" />
+                  <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#050810" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="pr-zoom-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f472b6" />
+                  <stop offset="60%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#06d6a0" />
+                </linearGradient>
+                <linearGradient id="pr-barrier-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#facc15" />
+                  <stop offset="30%" stop-color="#f472b6" />
+                  <stop offset="100%" stop-color="#7e22ce" />
+                </linearGradient>
+              </defs>
+
+              <!-- Night sky horizon moon & twinkling stars -->
+              <circle cx="186" cy="38" r="36" fill="url(#pr-moon-glow)" />
+              <circle cx="186" cy="38" r="13" fill="#d8b4fe" fill-opacity="0.18" />
+              <g fill="#e2e8f0">
+                <circle cx="28" cy="22" r="1.1" fill-opacity="0.7" />
+                <circle cx="64" cy="15" r="0.9" fill-opacity="0.55" />
+                <circle cx="102" cy="28" r="1.2" fill-opacity="0.75" />
+                <circle cx="144" cy="18" r="0.9" fill-opacity="0.5" />
+                <circle cx="218" cy="24" r="1.1" fill-opacity="0.65" />
+              </g>
+
+              <!-- FAR Plane (Violet #a855f7) -->
+              <g>
+                <!-- Distant skyline -->
+                <g fill="#121631" fill-opacity="0.72">
+                  <rect x="14" y="48" width="22" height="36" />
+                  <rect x="40" y="38" width="26" height="46" />
+                  <rect x="74" y="54" width="18" height="30" />
+                  <rect x="108" y="42" width="28" height="42" />
+                  <rect x="150" y="50" width="24" height="34" />
+                  <rect x="196" y="40" width="28" height="44" />
+                </g>
+                <g fill="#a855f7" fill-opacity="0.6">
+                  <rect x="14" y="48" width="22" height="1.5" />
+                  <rect x="40" y="38" width="26" height="1.5" />
+                  <rect x="108" y="42" width="28" height="1.5" />
+                  <rect x="196" y="40" width="28" height="1.5" />
+                </g>
+                <!-- FAR track rail -->
+                <line x1="0" y1="84" x2="240" y2="84" stroke="#a855f7" stroke-opacity="0.55" stroke-width="1.4" />
+                <!-- FAR tall barrier pylon -->
+                <rect x="164" y="48" width="10" height="36" rx="1.5" fill="#1e1b4b" stroke="#a855f7" stroke-opacity="0.75" stroke-width="1.1" />
+                <rect x="163" y="48" width="12" height="2.5" fill="#facc15" fill-opacity="0.8" />
+              </g>
+
+              <!-- MID Plane (Neon Pink #f472b6) -->
+              <g>
+                <!-- Midground buildings -->
+                <g fill="#161b38" fill-opacity="0.75">
+                  <rect x="8" y="76" width="28" height="34" />
+                  <rect x="84" y="68" width="32" height="42" />
+                  <rect x="180" y="72" width="34" height="38" />
+                </g>
+                <g fill="#f472b6" fill-opacity="0.65">
+                  <rect x="8" y="76" width="28" height="1.8" />
+                  <rect x="84" y="68" width="32" height="1.8" />
+                  <rect x="180" y="72" width="34" height="1.8" />
+                </g>
+                <!-- MID track rail -->
+                <line x1="0" y1="110" x2="240" y2="110" stroke="#f472b6" stroke-opacity="0.8" stroke-width="1.8" />
+                <!-- MID hazard barrier block -->
+                <rect x="122" y="70" width="14" height="40" rx="2" fill="#1a102c" stroke="#f472b6" stroke-width="1.3" />
+                <rect x="121" y="70" width="16" height="3" fill="url(#pr-barrier-grad)" />
+                <line x1="125" y1="81" x2="133" y2="81" stroke="#f43f5e" stroke-width="1.8" />
+                <line x1="125" y1="90" x2="133" y2="90" stroke="#f43f5e" stroke-width="1.8" />
+                <line x1="125" y1="99" x2="133" y2="99" stroke="#f43f5e" stroke-width="1.8" />
+              </g>
+
+              <!-- NEAR Plane (Emerald-Cyan #06d6a0) -->
+              <g>
+                <!-- NEAR dark deck & bright rail -->
+                <rect x="0" y="138" width="240" height="22" fill="#050b16" fill-opacity="0.88" />
+                <line x1="0" y1="138" x2="240" y2="138" stroke="#06d6a0" stroke-width="2.2" />
+                <!-- Perspective track dashes -->
+                <g stroke="#67e8f9" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round">
+                  <line x1="26" y1="143" x2="16" y2="151" />
+                  <line x1="78" y1="143" x2="68" y2="151" />
+                  <line x1="130" y1="143" x2="120" y2="151" />
+                  <line x1="182" y1="143" x2="172" y2="151" />
+                  <line x1="230" y1="143" x2="220" y2="151" />
+                </g>
+                <!-- NEAR neon spike -->
+                <polygon points="186,138 198,108 210,138" fill="#06d6a0" />
+                <polygon points="198,112 198,137 191,137" fill="#ffffff" fill-opacity="0.28" />
+              </g>
+
+              <!-- Z-Depth Zoom Ribbon & Ghost Afterimages (MID -> NEAR mid-jump) -->
+              <path d="M 52 84 Q 76 64, 102 96" fill="none" stroke="url(#pr-zoom-grad)" stroke-opacity="0.26" stroke-width="7" stroke-linecap="round" />
+              <path class="pr-zoom-ribbon" d="M 52 84 Q 76 64, 102 96" fill="none" stroke="url(#pr-zoom-grad)" stroke-width="2.2" stroke-dasharray="5 4" stroke-linecap="round" />
+
+              <!-- 2 fading ghost afterimages -->
+              <rect x="46" y="75" width="12" height="17" rx="2" fill="#f472b6" fill-opacity="0.28" />
+              <rect x="69" y="70" width="14" height="20" rx="2" fill="#38bdf8" fill-opacity="0.38" />
+
+              <!-- Glowing Cyber-Runner hero mid-jump shifting toward NEAR -->
+              <g class="pr-runner-hero">
+                <!-- Flowing energy scarf -->
+                <path d="M 96 86 Q 85 83, 76 89" fill="none" stroke="#67e8f9" stroke-width="2.6" stroke-linecap="round" />
+                <!-- Stride legs -->
+                <line x1="100" y1="104" x2="94" y2="112" stroke="#06d6a0" stroke-width="2.8" stroke-linecap="round" />
+                <line x1="106" y1="104" x2="113" y2="111" stroke="#06d6a0" stroke-width="2.8" stroke-linecap="round" />
+                <!-- Torso & visor -->
+                <rect x="94" y="81" width="17" height="23" rx="3" fill="#06d6a0" stroke="#a7f3d0" stroke-width="0.9" />
+                <rect x="96.5" y="83.5" width="12" height="17" rx="1.5" fill="#07121c" fill-opacity="0.45" />
+                <rect x="104.5" y="86.5" width="4.5" height="3.2" rx="0.8" fill="#ffffff" />
+              </g>
+
+              <!-- Sync Shards (cyan + apex golden Phase-Sync diamond) -->
+              <g class="pr-shard-pulse">
+                <circle cx="152" cy="86" r="11" fill="none" stroke="#facc15" stroke-opacity="0.55" stroke-width="1.2" />
+                <polygon points="152,78 158,86 152,94 146,86" fill="#facc15" />
+                <circle cx="152" cy="86" r="2" fill="#ffffff" />
+              </g>
+              <polygon points="172,104 176.5,110 172,116 167.5,110" fill="#38bdf8" />
+              <circle cx="172" cy="110" r="1.4" fill="#ffffff" />
+
+              <!-- Subtle foreground parallax silhouette girder -->
+              <rect x="218" y="128" width="16" height="32" fill="#02040a" fill-opacity="0.65" />
+              <rect x="218" y="128" width="16" height="1.5" fill="#06d6a0" fill-opacity="0.35" />
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Parallax Runner</h2>
+            <p class="game-card__desc">Switch between 3 neon parallax planes mid-jump and chain Sync Shards.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Grid Lock -->
+        <a href="grid-lock/" class="game-card" id="card-grid-lock">
+          <div class="game-card__thumb game-card__thumb--grid">
+            <svg class="gl-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="gl-exit-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#facc15" stop-opacity="0.55" />
+                  <stop offset="55%" stop-color="#fb923c" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="gl-board-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#111827" />
+                  <stop offset="100%" stop-color="#090d1a" />
+                </linearGradient>
+                <linearGradient id="gl-target-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fb923c" />
+                  <stop offset="65%" stop-color="#ea580c" />
+                  <stop offset="100%" stop-color="#facc15" />
+                </linearGradient>
+                <linearGradient id="gl-h-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#10e6b2" />
+                  <stop offset="100%" stop-color="#059669" />
+                </linearGradient>
+                <linearGradient id="gl-v-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#b86bff" />
+                  <stop offset="100%" stop-color="#6d28d9" />
+                </linearGradient>
+              </defs>
+
+              <!-- Exit gate ambient glow -->
+              <circle cx="192" cy="72" r="34" fill="url(#gl-exit-glow)" />
+
+              <!-- 6x6 Cyber Board (56..176 x 20..140, 20px per cell) -->
+              <rect x="54" y="18" width="124" height="124" rx="8" fill="url(#gl-board-bg)" stroke="#fb923c" stroke-opacity="0.45" stroke-width="1.6" />
+              <!-- Row 3 exit lane subtle highlight -->
+              <rect x="56" y="60" width="122" height="20" fill="#fb923c" fill-opacity="0.08" />
+
+              <!-- 6x6 Grid lines -->
+              <g stroke="#ffffff" stroke-opacity="0.07" stroke-width="0.9">
+                <line x1="76" y1="20" x2="76" y2="140" />
+                <line x1="96" y1="20" x2="96" y2="140" />
+                <line x1="116" y1="20" x2="116" y2="140" />
+                <line x1="136" y1="20" x2="136" y2="140" />
+                <line x1="156" y1="20" x2="156" y2="140" />
+                <line x1="56" y1="40" x2="176" y2="40" />
+                <line x1="56" y1="60" x2="176" y2="60" />
+                <line x1="56" y1="80" x2="176" y2="80" />
+                <line x1="56" y1="100" x2="176" y2="100" />
+                <line x1="56" y1="120" x2="176" y2="120" />
+              </g>
+
+              <!-- Carved Row 3 Exit Gate on right border -->
+              <rect x="175" y="60" width="12" height="20" fill="#0b1020" />
+              <rect x="175" y="58" width="11" height="3" rx="1.5" fill="#facc15" />
+              <rect x="175" y="79" width="11" height="3" rx="1.5" fill="#facc15" />
+              <path class="gl-exit-chevron" d="M 184 65 L 189 70 L 184 75 M 190 65 L 195 70 L 190 75 M 196 65 L 201 70 L 196 75" fill="none" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Horizontal cyan blocks with horizontal grip grooves -->
+              <g>
+                <rect x="57" y="21" width="38" height="18" rx="4" fill="url(#gl-h-grad)" stroke="#6ee7b7" stroke-opacity="0.55" stroke-width="0.9" />
+                <line x1="70" y1="27.5" x2="82" y2="27.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round" />
+                <line x1="70" y1="32.5" x2="82" y2="32.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round" />
+
+                <rect x="117" y="101" width="58" height="18" rx="4" fill="url(#gl-h-grad)" stroke="#6ee7b7" stroke-opacity="0.55" stroke-width="0.9" />
+                <line x1="138" y1="107.5" x2="154" y2="107.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round" />
+                <line x1="138" y1="112.5" x2="154" y2="112.5" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round" />
+              </g>
+
+              <!-- Vertical violet blocks with vertical grip grooves -->
+              <g>
+                <rect x="97" y="21" width="18" height="38" rx="4" fill="url(#gl-v-grad)" stroke="#d8b4fe" stroke-opacity="0.5" stroke-width="0.9" />
+                <line x1="103.5" y1="34" x2="103.5" y2="46" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round" />
+                <line x1="108.5" y1="34" x2="108.5" y2="46" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round" />
+
+                <rect x="157" y="21" width="18" height="38" rx="4" fill="url(#gl-v-grad)" stroke="#d8b4fe" stroke-opacity="0.5" stroke-width="0.9" />
+                <line x1="163.5" y1="34" x2="163.5" y2="46" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round" />
+                <line x1="168.5" y1="34" x2="168.5" y2="46" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round" />
+
+                <rect x="77" y="81" width="18" height="58" rx="4" fill="url(#gl-v-grad)" stroke="#d8b4fe" stroke-opacity="0.5" stroke-width="0.9" />
+                <line x1="83.5" y1="102" x2="83.5" y2="118" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round" />
+                <line x1="88.5" y1="102" x2="88.5" y2="118" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.3" stroke-linecap="round" />
+              </g>
+
+              <!-- Immovable 1x1 Grid Lock Pillar -->
+              <g>
+                <rect x="137" y="81" width="18" height="18" rx="3.5" fill="#1e293b" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="1" />
+                <circle cx="140.5" cy="84.5" r="1" fill="#cbd5e1" fill-opacity="0.55" />
+                <circle cx="151.5" cy="84.5" r="1" fill="#cbd5e1" fill-opacity="0.55" />
+                <circle cx="140.5" cy="95.5" r="1" fill="#cbd5e1" fill-opacity="0.55" />
+                <circle cx="151.5" cy="95.5" r="1" fill="#cbd5e1" fill-opacity="0.55" />
+                <path d="M 142.5 86.5 L 149.5 93.5 M 149.5 86.5 L 142.5 93.5" stroke="#f87171" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Escape streak trail behind orange target core -->
+              <line x1="66" y1="70" x2="115" y2="70" stroke="#fb923c" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round" />
+              <line class="gl-trail-line" x1="66" y1="70" x2="115" y2="70" stroke="#facc15" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" />
+
+              <!-- Glowing Orange Target Core sliding into Exit Gate -->
+              <g class="gl-target-core">
+                <rect x="117" y="61" width="38" height="18" rx="4" fill="url(#gl-target-grad)" stroke="#fde047" stroke-width="1.2" />
+                <line x1="124" y1="70" x2="136" y2="70" stroke="#ffffff" stroke-opacity="0.78" stroke-width="2" stroke-linecap="round" />
+                <path d="M 141 66 L 145 70 L 141 74 M 146 66 L 150 70 L 146 74" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Grid Lock</h2>
+            <p class="game-card__desc">Slide interlocking blocks around grid pillars to free the target core across 20 tactical puzzles.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Asteroid Miner -->
+        <a href="asteroid-miner/" class="game-card" id="card-asteroid-miner">
+          <div class="game-card__thumb game-card__thumb--asteroid">
+            <svg class="am-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="am-asteroid-aura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.48" />
+                  <stop offset="52%" stop-color="#a855f7" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="am-rock-grad" cx="34%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#64748b" />
+                  <stop offset="44%" stop-color="#2c243b" />
+                  <stop offset="86%" stop-color="#140f1e" />
+                </radialGradient>
+                <linearGradient id="am-beam-grad" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#38bdf8" />
+                  <stop offset="55%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#fb923c" />
+                </linearGradient>
+                <linearGradient id="am-comet-tail" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f472b6" stop-opacity="0" />
+                  <stop offset="55%" stop-color="#f472b6" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#facc15" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              <!-- Deep-space stars & orbital ring -->
+              <g fill="#e2e8f0">
+                <circle cx="22" cy="24" r="1.1" fill-opacity="0.7" />
+                <circle cx="58" cy="18" r="0.9" fill-opacity="0.55" />
+                <circle cx="114" cy="22" r="1.2" fill-opacity="0.7" />
+                <circle cx="218" cy="64" r="1.1" fill-opacity="0.6" />
+                <circle cx="30" cy="128" r="1" fill-opacity="0.5" />
+                <circle cx="204" cy="136" r="1.2" fill-opacity="0.65" />
+              </g>
+              <ellipse cx="98" cy="92" rx="64" ry="22" transform="rotate(-18 98 92)" fill="none" stroke="#a855f7" stroke-opacity="0.22" stroke-width="1.1" stroke-dasharray="5 5" />
+
+              <!-- Drifting Plasma/Gold Comet across upper sky -->
+              <g class="am-comet-streak">
+                <path d="M 142 54 Q 178 44, 210 24" fill="none" stroke="url(#am-comet-tail)" stroke-width="7" stroke-linecap="round" opacity="0.35" />
+                <path d="M 146 52 Q 180 43, 210 24" fill="none" stroke="url(#am-comet-tail)" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="210" cy="24" r="9" fill="#facc15" fill-opacity="0.22" />
+                <circle cx="210" cy="24" r="5" fill="#facc15" />
+                <circle cx="209" cy="23" r="2" fill="#ffffff" />
+              </g>
+
+              <!-- Asteroid Aura & Sculpted Neon Body -->
+              <circle class="am-aura-pulse" cx="96" cy="92" r="56" fill="url(#am-asteroid-aura)" />
+              <g class="am-rock-hero">
+                <path d="M 60 66 Q 74 44, 102 48 Q 130 50, 138 76 Q 144 104, 122 122 Q 96 138, 68 124 Q 48 110, 52 84 Z" fill="url(#am-rock-grad)" stroke="#a855f7" stroke-opacity="0.45" stroke-width="1.3" />
+                <!-- Craters -->
+                <circle cx="76" cy="76" r="8.5" fill="#0d0a16" fill-opacity="0.55" stroke="#475569" stroke-opacity="0.3" stroke-width="0.9" />
+                <circle cx="116" cy="102" r="6.5" fill="#0d0a16" fill-opacity="0.55" />
+                <circle cx="88" cy="112" r="5" fill="#0d0a16" fill-opacity="0.5" />
+                <!-- Glowing Resonance Fissures -->
+                <path class="am-cracks-glow" d="M 76 62 L 94 78 L 88 94 L 108 104" fill="none" stroke="#facc15" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                <path class="am-cracks-glow" d="M 118 64 L 106 80 L 114 92" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Embedded Crystalline Cyan Veins -->
+                <polygon points="62,92 69,85 73,95 65,100" fill="#38bdf8" stroke="#bae6fd" stroke-width="0.8" />
+                <polygon points="122,78 131,73 134,83 125,86" fill="#06d6a0" stroke="#a7f3d0" stroke-width="0.8" />
+              </g>
+
+              <!-- Orbiting Mining Drone + Resonance Laser Beam -->
+              <g>
+                <line x1="168" y1="62" x2="108" y2="86" stroke="url(#am-beam-grad)" stroke-opacity="0.3" stroke-width="6" stroke-linecap="round" />
+                <line class="am-laser-beam" x1="168" y1="62" x2="108" y2="86" stroke="url(#am-beam-grad)" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round" />
+                <circle cx="108" cy="86" r="5.5" fill="#facc15" fill-opacity="0.45" />
+                <circle cx="108" cy="86" r="2.3" fill="#ffffff" />
+                <!-- Drone hull -->
+                <rect x="163" y="51" width="18" height="12" rx="3" transform="rotate(-18 172 57)" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3" />
+                <circle cx="171" cy="58" r="2.6" fill="#06d6a0" />
+                <line x1="165" y1="49" x2="177" y2="45" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Ejected Mineral Shards & Exo-Crystal Glints -->
+              <polygon points="130,118 135,111 140,118 135,125" fill="#38bdf8" />
+              <polygon points="154,126 158,120 162,126 158,132" fill="#a855f7" />
+              <circle cx="118" cy="128" r="2.1" fill="#facc15" />
+              <circle cx="144" cy="98" r="1.8" fill="#06d6a0" />
+              <circle cx="188" cy="108" r="2.2" fill="#38bdf8" />
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Asteroid Miner</h2>
+            <p class="game-card__desc">Overdrive your mining laser, intercept rare comets, and warp belts for Exo-Crystals.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Rogue Signal -->
+        <a href="rogue-signal/" class="game-card" id="card-rogue-signal">
+          <div class="game-card__thumb game-card__thumb--signal">
+            <svg class="rs-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="rs-probe-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fb923c" stop-opacity="0.58" />
+                  <stop offset="55%" stop-color="#ef4444" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="rs-target-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ef4444" stop-opacity="0.52" />
+                  <stop offset="60%" stop-color="#a855f7" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="rs-beam-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#fb923c" />
+                  <stop offset="50%" stop-color="#ef4444" />
+                  <stop offset="100%" stop-color="#facc15" />
+                </linearGradient>
+                <linearGradient id="rs-card-atk" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3a1419" />
+                  <stop offset="100%" stop-color="#170b0f" />
+                </linearGradient>
+                <linearGradient id="rs-card-skl" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10213c" />
+                  <stop offset="100%" stop-color="#091120" />
+                </linearGradient>
+              </defs>
+
+              <!-- Deep-space starfield & faint radar rings -->
+              <g fill="#f8fafc">
+                <circle cx="22" cy="24" r="1.1" fill-opacity="0.7" />
+                <circle cx="64" cy="18" r="0.9" fill-opacity="0.55" />
+                <circle cx="118" cy="22" r="1.2" fill-opacity="0.7" />
+                <circle cx="216" cy="26" r="1.1" fill-opacity="0.65" />
+                <circle cx="34" cy="70" r="0.9" fill-opacity="0.45" />
+                <circle cx="152" cy="74" r="1" fill-opacity="0.5" />
+              </g>
+              <g fill="none" stroke="#fb923c" stroke-opacity="0.11" stroke-width="1">
+                <circle cx="58" cy="108" r="46" stroke-dasharray="4 5" />
+                <circle cx="58" cy="108" r="82" stroke-dasharray="3 6" />
+              </g>
+
+              <!-- Concentric radio transmission wave arcs from probe dish -->
+              <g fill="none" stroke-linecap="round">
+                <path class="rs-wave-arc rs-wave-arc--1" d="M 67 82 A 22 22 0 0 1 86 101" stroke="#fb923c" stroke-width="2" stroke-opacity="0.85" />
+                <path class="rs-wave-arc rs-wave-arc--2" d="M 71 69 A 36 36 0 0 1 100 99" stroke="#ef4444" stroke-width="1.8" stroke-opacity="0.65" />
+                <path class="rs-wave-arc rs-wave-arc--3" d="M 76 56 A 50 50 0 0 1 114 97" stroke="#facc15" stroke-width="1.5" stroke-opacity="0.45" />
+              </g>
+
+              <!-- Ion carrier signal beam locking onto hostile drone -->
+              <line x1="65" y1="95" x2="176" y2="46" stroke="url(#rs-beam-grad)" stroke-opacity="0.28" stroke-width="6.5" stroke-linecap="round" />
+              <line class="rs-beam-line" x1="65" y1="95" x2="176" y2="46" stroke="url(#rs-beam-grad)" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round" />
+              <circle cx="118" cy="71" r="2" fill="#facc15" />
+              <circle cx="144" cy="60" r="1.6" fill="#ffffff" />
+
+              <!-- Hostile void drone & targeting reticle (upper-right) -->
+              <circle cx="182" cy="44" r="26" fill="url(#rs-target-glow)" />
+              <g class="rs-target-reticle">
+                <circle cx="182" cy="44" r="17" fill="none" stroke="#ef4444" stroke-opacity="0.7" stroke-width="1.4" stroke-dasharray="5 3" />
+                <line x1="182" y1="22" x2="182" y2="29" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="182" y1="59" x2="182" y2="66" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="160" y1="44" x2="167" y2="44" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" />
+                <line x1="197" y1="44" x2="204" y2="44" stroke="#ef4444" stroke-width="1.5" stroke-linecap="round" />
+              </g>
+              <polygon points="182,34 192,44 182,54 172,44" fill="#1e1b2e" stroke="#f87171" stroke-width="1.5" />
+              <circle cx="182" cy="44" r="3.4" fill="#ef4444" />
+              <circle cx="182" cy="44" r="1.4" fill="#ffffff" />
+
+              <!-- Deep-space probe with solar wings & parabolic dish (lower-left) -->
+              <g class="rs-probe-hero">
+                <circle cx="56" cy="108" r="26" fill="url(#rs-probe-glow)" />
+                <!-- Solar array wings -->
+                <rect x="20" y="109" width="20" height="8" rx="1.5" transform="rotate(-18 30 113)" fill="#0f2942" stroke="#38bdf8" stroke-width="1.1" />
+                <rect x="64" y="121" width="20" height="8" rx="1.5" transform="rotate(-18 74 125)" fill="#0f2942" stroke="#38bdf8" stroke-width="1.1" />
+                <!-- Core hull -->
+                <rect x="44" y="103" width="20" height="15" rx="3" transform="rotate(-18 54 110)" fill="#1e293b" stroke="#fb923c" stroke-width="1.5" />
+                <circle cx="52" cy="112" r="2.6" fill="#06d6a0" />
+                <!-- Parabolic dish -->
+                <path d="M 52 88 Q 68 92, 68 106" fill="none" stroke="#fb923c" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="58" y1="99" x2="66" y2="94" stroke="#fed7aa" stroke-width="1.4" stroke-linecap="round" />
+                <circle cx="66" cy="94" r="2.2" fill="#facc15" />
+              </g>
+
+              <!-- Fanned trio of holographic signal command cards (lower-right) -->
+              <g transform="translate(132 104) rotate(-11)">
+                <rect x="0" y="0" width="28" height="40" rx="4" fill="url(#rs-card-skl)" stroke="#38bdf8" stroke-width="1.3" />
+                <circle cx="3" cy="3" r="5" fill="#facc15" />
+                <line x1="6" y1="14" x2="22" y2="14" stroke="#38bdf8" stroke-width="1.6" stroke-linecap="round" />
+                <line x1="6" y1="21" x2="19" y2="21" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" />
+                <line x1="6" y1="27" x2="16" y2="27" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round" />
+              </g>
+              <g transform="translate(158 96) rotate(-1)">
+                <rect x="0" y="0" width="30" height="43" rx="4" fill="url(#rs-card-atk)" stroke="#ef4444" stroke-width="1.5" />
+                <circle cx="3" cy="3" r="5.2" fill="#facc15" />
+                <path d="M 16 12 L 11 21 L 15 21 L 13 29 L 21 19 L 17 19 Z" fill="#fb923c" />
+                <line x1="7" y1="35" x2="23" y2="35" stroke="#fca5a5" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round" />
+              </g>
+              <g transform="translate(184 103) rotate(11)">
+                <rect x="0" y="0" width="28" height="40" rx="4" fill="#231c10" stroke="#facc15" stroke-width="1.3" />
+                <circle cx="3" cy="3" r="5" fill="#facc15" />
+                <polygon points="14,13 19,20 14,27 9,20" fill="#facc15" fill-opacity="0.85" />
+                <line x1="7" y1="33" x2="21" y2="33" stroke="#fde68a" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Rogue Signal</h2>
+            <p class="game-card__desc">Roguelike deck-builder where cards are radio signal commands to a lost probe.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Glyph Decoder -->
+        <a href="glyph-decoder/" class="game-card" id="card-glyph-decoder">
+          <div class="game-card__thumb game-card__thumb--glyph">
+            <svg class="gd2-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="gd2-ring-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28" />
+                  <stop offset="55%" stop-color="#a855f7" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#0a0e1a" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="gd2-sonar-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45" />
+                  <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="gd2-timer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#06d6a0" />
+                  <stop offset="55%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#a855f7" />
+                </linearGradient>
+                <linearGradient id="gd2-wave-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#06d6a0" stop-opacity="0.95" />
+                </linearGradient>
+              </defs>
+
+              <!-- Holographic console frame & subtle scanlines -->
+              <rect x="14" y="12" width="212" height="136" rx="10" fill="#081020" fill-opacity="0.6" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1" />
+              <g stroke="#38bdf8" stroke-opacity="0.06" stroke-width="1">
+                <line x1="20" y1="42" x2="220" y2="42" />
+                <line x1="20" y1="68" x2="220" y2="68" />
+                <line x1="20" y1="94" x2="220" y2="94" />
+                <line x1="20" y1="120" x2="220" y2="120" />
+              </g>
+
+              <!-- Signal Integrity bars (top-left) & Countdown bar -->
+              <g>
+                <rect x="24" y="21" width="14" height="4.5" rx="1.5" fill="#06d6a0" />
+                <rect x="41" y="21" width="14" height="4.5" rx="1.5" fill="#06d6a0" />
+                <rect x="58" y="21" width="14" height="4.5" rx="1.5" fill="#ef4444" fill-opacity="0.28" stroke="#ef4444" stroke-opacity="0.6" stroke-width="0.7" />
+                <rect x="24" y="30" width="192" height="4" rx="2" fill="#ffffff" fill-opacity="0.08" />
+                <rect x="24" y="30" width="136" height="4" rx="2" fill="url(#gd2-timer-grad)" />
+              </g>
+
+              <!-- Rotating dual cryptographic rings behind glyph strip -->
+              <circle cx="120" cy="76" r="54" fill="url(#gd2-ring-glow)" />
+              <circle class="gd2-ring-outer" cx="120" cy="76" r="46" fill="none" stroke="#a855f7" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="8 5" />
+              <circle class="gd2-ring-inner" cx="120" cy="76" r="35" fill="none" stroke="#06d6a0" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="5 4" />
+
+              <!-- Re-Ping Sonar Rings radiating around cloaked 3rd glyph -->
+              <circle cx="141" cy="76" r="24" fill="url(#gd2-sonar-glow)" />
+              <circle class="gd2-sonar-ring" cx="141" cy="76" r="20" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 3" />
+              <circle class="gd2-sonar-ring gd2-sonar-ring--outer" cx="141" cy="76" r="29" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="5 5" />
+
+              <!-- 4 Intercepted Glyph Tiles -->
+              <!-- Tile 1: Cyan ⌬ -->
+              <g>
+                <rect x="40" y="58" width="34" height="36" rx="6" fill="#0f172a" fill-opacity="0.92" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.3" />
+                <text x="57" y="82" text-anchor="middle" fill="#e0f2fe" font-family="Inter, sans-serif" font-size="18" font-weight="600">⌬</text>
+              </g>
+
+              <!-- Tile 2: Violet ◈ -->
+              <g>
+                <rect x="82" y="58" width="34" height="36" rx="6" fill="#17102b" fill-opacity="0.92" stroke="#a855f7" stroke-opacity="0.75" stroke-width="1.3" />
+                <text x="99" y="82" text-anchor="middle" fill="#f3e8ff" font-family="Inter, sans-serif" font-size="18" font-weight="600">◈</text>
+              </g>
+
+              <!-- Tile 3: Cloaked ? slot pulsing with Re-Ping -->
+              <g>
+                <rect x="124" y="58" width="34" height="36" rx="6" fill="#0b1f33" fill-opacity="0.95" stroke="#38bdf8" stroke-width="1.6" />
+                <text x="141" y="83" text-anchor="middle" fill="#7dd3fc" font-family="Orbitron, sans-serif" font-size="17" font-weight="700">?</text>
+              </g>
+
+              <!-- Tile 4: Emerald ⟡ -->
+              <g>
+                <rect x="166" y="58" width="34" height="36" rx="6" fill="#091f20" fill-opacity="0.92" stroke="#06d6a0" stroke-opacity="0.75" stroke-width="1.3" />
+                <text x="183" y="82" text-anchor="middle" fill="#d1fae5" font-family="Inter, sans-serif" font-size="18" font-weight="600">⟡</text>
+              </g>
+
+              <!-- Synesthetic Harmonic Motif Bars (linking glyphs to pitch) -->
+              <g class="gd2-wave-bars">
+                <rect x="52" y="114" width="4" height="16" rx="2" fill="#38bdf8" fill-opacity="0.85" />
+                <rect x="60" y="108" width="4" height="22" rx="2" fill="#38bdf8" />
+                <rect x="94" y="112" width="4" height="18" rx="2" fill="#a855f7" fill-opacity="0.85" />
+                <rect x="102" y="105" width="4" height="25" rx="2" fill="#a855f7" />
+                <rect x="136" y="116" width="4" height="14" rx="2" fill="#7dd3fc" fill-opacity="0.7" />
+                <rect x="144" y="110" width="4" height="20" rx="2" fill="#38bdf8" />
+                <rect x="178" y="104" width="4" height="26" rx="2" fill="url(#gd2-wave-grad)" />
+                <rect x="186" y="112" width="4" height="18" rx="2" fill="#06d6a0" fill-opacity="0.85" />
+              </g>
+              <line x1="36" y1="133" x2="204" y2="133" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1" />
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Glyph Decoder</h2>
+            <p class="game-card__desc">Decode melodic alien symbol patterns before the signal fades.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Tower Surge -->
+        <a href="tower-surge/" class="game-card" id="card-tower-surge">
+          <div class="game-card__thumb game-card__thumb--tower-surge">
+            <svg class="ts-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="ts-core-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ef4444" stop-opacity="0.65" />
+                  <stop offset="60%" stop-color="#ef4444" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="ts-cryo-aura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+                  <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.08" />
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="ts-nova-blast" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#f472b6" stop-opacity="0.55" />
+                  <stop offset="70%" stop-color="#a855f7" stop-opacity="0.15" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Subtle tactical grid -->
+              <g stroke="#38bdf8" stroke-opacity="0.07" stroke-width="1">
+                <line x1="30" y1="8" x2="30" y2="152" />
+                <line x1="60" y1="8" x2="60" y2="152" />
+                <line x1="90" y1="8" x2="90" y2="152" />
+                <line x1="120" y1="8" x2="120" y2="152" />
+                <line x1="150" y1="8" x2="150" y2="152" />
+                <line x1="180" y1="8" x2="180" y2="152" />
+                <line x1="210" y1="8" x2="210" y2="152" />
+                <line x1="8" y1="32" x2="232" y2="32" />
+                <line x1="8" y1="64" x2="232" y2="64" />
+                <line x1="8" y1="96" x2="232" y2="96" />
+                <line x1="8" y1="128" x2="232" y2="128" />
+              </g>
+
+              <!-- Serpentine neon enemy corridor -->
+              <polyline points="12,38 78,38 78,122 156,122 156,42 222,42" fill="none" stroke="#06d6a0" stroke-opacity="0.14" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="12,38 78,38 78,122 156,122 156,42 222,42" fill="none" stroke="#06d6a0" stroke-opacity="0.45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline class="ts-path-flow" points="12,38 78,38 78,122 156,122 156,42 222,42" fill="none" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="1.4" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- SPAWN & CORE endpoints -->
+              <circle cx="18" cy="38" r="10" fill="#06d6a0" fill-opacity="0.2" stroke="#06d6a0" stroke-width="1.5" />
+              <circle cx="18" cy="38" r="4" fill="#06d6a0" />
+              <circle class="ts-core-pulse" cx="216" cy="42" r="18" fill="url(#ts-core-glow)" />
+              <circle cx="216" cy="42" r="10.5" fill="#ef4444" fill-opacity="0.28" stroke="#ef4444" stroke-width="1.8" />
+              <circle cx="216" cy="42" r="4.5" fill="#fca5a5" />
+
+              <!-- Cryo Tower Stasis Field (center-bottom) -->
+              <circle cx="116" cy="84" r="38" fill="url(#ts-cryo-aura)" />
+              <circle class="ts-cryo-ring" cx="116" cy="84" r="36" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="5 4" />
+
+              <!-- Nova AoE Shockwave Impact on path -->
+              <circle cx="156" cy="96" r="24" fill="url(#ts-nova-blast)" />
+              <circle class="ts-nova-ring" cx="156" cy="96" r="19" fill="none" stroke="#f472b6" stroke-opacity="0.75" stroke-width="1.5" />
+
+              <!-- Pulse Tower (Hexagon, top-left) + Laser Bolt -->
+              <g>
+                <line x1="48" y1="74" x2="75" y2="56" stroke="#06d6a0" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round" />
+                <line class="ts-beam-line" x1="48" y1="74" x2="75" y2="56" stroke="#a7f3d0" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" />
+                <polygon points="48,60 60,67 60,81 48,88 36,81 36,67" fill="#06d6a0" fill-opacity="0.9" stroke="#6ee7b7" stroke-width="1.2" />
+                <polygon points="48,68 53,71 53,77 48,80 43,77 43,71" fill="#0a0e1a" />
+                <line x1="48" y1="74" x2="62" y2="65" stroke="#06d6a0" stroke-width="3.2" stroke-linecap="round" />
+              </g>
+
+              <!-- Spark Tower (Diamond, top-center) + Rapid Bolt -->
+              <g>
+                <line x1="116" y1="30" x2="151" y2="48" stroke="#facc15" stroke-opacity="0.35" stroke-width="3" stroke-linecap="round" />
+                <line class="ts-beam-line" x1="116" y1="30" x2="151" y2="48" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="4 4" stroke-linecap="round" />
+                <polygon points="116,18 128,30 116,42 104,30" fill="#facc15" fill-opacity="0.92" stroke="#fef08a" stroke-width="1.1" />
+                <polygon points="116,24 122,30 116,36 110,30" fill="#0a0e1a" />
+                <line x1="116" y1="30" x2="129" y2="37" stroke="#facc15" stroke-width="2.8" stroke-linecap="round" />
+              </g>
+
+              <!-- Cryo Tower (12-point Crystal, center) -->
+              <g>
+                <polygon points="116,69 120,77 129,76 123,84 129,92 120,91 116,99 112,91 103,92 109,84 103,76 112,77" fill="#38bdf8" fill-opacity="0.92" stroke="#bae6fd" stroke-width="1.1" />
+                <circle cx="116" cy="84" r="4.5" fill="#0a0e1a" stroke="#bae6fd" stroke-width="1.1" />
+                <circle cx="116" cy="84" r="2" fill="#ffffff" />
+              </g>
+
+              <!-- Nova Tower (Circle, bottom-right) + Mortar Arc -->
+              <g>
+                <line x1="194" y1="112" x2="162" y2="98" stroke="#f472b6" stroke-opacity="0.35" stroke-width="4" stroke-linecap="round" />
+                <line class="ts-beam-line" x1="194" y1="112" x2="162" y2="98" stroke="#fbcfe8" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" />
+                <circle cx="194" cy="112" r="14.5" fill="none" stroke="#f472b6" stroke-opacity="0.45" stroke-width="1.4" />
+                <circle cx="194" cy="112" r="11" fill="#f472b6" fill-opacity="0.92" stroke="#f9a8d4" stroke-width="1.2" />
+                <circle cx="194" cy="112" r="5" fill="#0a0e1a" />
+                <line x1="194" y1="112" x2="180" y2="106" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Glitch, Swarm & Chilled Titan Enemies along the path -->
+              <!-- Glitch square near top turn -->
+              <rect x="71" y="50" width="14" height="14" rx="2" fill="#ef4444" stroke="#fca5a5" stroke-width="1" />
+              <!-- Chilled Swarm triangles inside Cryo field -->
+              <circle cx="96" cy="122" r="9" fill="none" stroke="#38bdf8" stroke-width="1.2" />
+              <polygon points="96,116 102,126 90,126" fill="#7dd3fc" stroke="#fb923c" stroke-width="1.2" />
+              <circle cx="122" cy="122" r="9" fill="none" stroke="#38bdf8" stroke-width="1.2" />
+              <polygon points="122,116 128,126 116,126" fill="#7dd3fc" stroke="#fb923c" stroke-width="1.2" />
+              <!-- Titan Boss octagon caught in Nova blast -->
+              <polygon points="156,85 164,88 167,96 164,104 156,107 148,104 145,96 148,88" fill="#d946ef" stroke="#f5d0fe" stroke-width="1.2" />
+              <!-- Phantom diamond approaching Core -->
+              <polygon points="184,34 191,42 184,50 177,42" fill="#a855f7" stroke="#e9d5ff" stroke-width="1" />
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Tower Surge</h2>
+            <p class="game-card__desc">Deploy Pulse, Spark, Nova, and Cryo neon towers across 3 tactical sectors to hold off glitch waves.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Warp Chess -->
+        <a href="warp-chess/" class="game-card" id="card-warp-chess">
+          <div class="game-card__thumb game-card__thumb--warp-chess">
+            <svg class="wc-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="wc-portal-a-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.6" />
+                  <stop offset="55%" stop-color="#a855f7" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="wc-portal-b-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fb923c" stop-opacity="0.6" />
+                  <stop offset="55%" stop-color="#fb923c" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="wc-beam-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#a855f7" />
+                  <stop offset="50%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#fb923c" />
+                </linearGradient>
+              </defs>
+              <!-- Perspective neon chess board -->
+              <polygon points="36,138 204,138 220,34 62,34" fill="#090f20" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.28" stroke-width="1.2" />
+              <g fill="#38bdf8" fill-opacity="0.08">
+                <polygon points="62,34 101,34 97,60 58,60" />
+                <polygon points="141,34 180,34 176,60 137,60" />
+                <polygon points="97,60 137,60 133,86 93,86" />
+                <polygon points="176,60 216,60 212,86 172,86" />
+                <polygon points="52,86 93,86 89,112 48,112" />
+                <polygon points="133,86 172,86 168,112 128,112" />
+                <polygon points="89,112 128,112 124,138 84,138" />
+                <polygon points="168,112 208,112 204,138 164,138" />
+              </g>
+              <g stroke="#38bdf8" stroke-opacity="0.14" stroke-width="0.9">
+                <line x1="58" y1="60" x2="216" y2="60" />
+                <line x1="50" y1="86" x2="212" y2="86" />
+                <line x1="43" y1="112" x2="208" y2="112" />
+                <line x1="101" y1="34" x2="84" y2="138" />
+                <line x1="141" y1="34" x2="124" y2="138" />
+                <line x1="180" y1="34" x2="164" y2="138" />
+              </g>
+              <!-- Entry Portal A (purple) -->
+              <ellipse class="wc-portal-aura" cx="68" cy="112" rx="26" ry="15" fill="url(#wc-portal-a-glow)" />
+              <ellipse cx="68" cy="112" rx="18" ry="8.5" fill="#1e1038" fill-opacity="0.7" stroke="#a855f7" stroke-width="2.2" />
+              <ellipse class="wc-portal-ring" cx="68" cy="112" rx="12" ry="5.5" fill="none" stroke="#d8b4fe" stroke-width="1.3" stroke-dasharray="4 3" />
+              <!-- Exit Portal B (orange) -->
+              <ellipse class="wc-portal-aura" cx="156" cy="64" rx="26" ry="15" fill="url(#wc-portal-b-glow)" />
+              <ellipse cx="156" cy="64" rx="18" ry="8.5" fill="#2a120a" fill-opacity="0.7" stroke="#fb923c" stroke-width="2.2" />
+              <ellipse class="wc-portal-ring wc-portal-ring--rev" cx="156" cy="64" rx="12" ry="5.5" fill="none" stroke="#fed7aa" stroke-width="1.3" stroke-dasharray="4 3" />
+              <!-- Curved quantum warp trajectory arc -->
+              <path d="M 68 110 Q 92 32, 156 62" fill="none" stroke="url(#wc-beam-grad)" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round" />
+              <path class="wc-warp-line" d="M 68 110 Q 92 32, 156 62" fill="none" stroke="url(#wc-beam-grad)" stroke-width="2.2" stroke-dasharray="6 5" stroke-linecap="round" />
+              <!-- Ghosted piece entering Portal A -->
+              <path d="M 62 110 L 74 110 L 73 105 L 70 98 L 74 93 L 71 89 L 66 89 L 63 94 L 66 96 L 63 105 Z" fill="#a855f7" fill-opacity="0.45" stroke="#e9d5ff" stroke-opacity="0.55" stroke-width="1" />
+              <!-- Enemy King crown on check square -->
+              <ellipse cx="195" cy="48" rx="12" ry="5.5" fill="rgba(244, 114, 182, 0.24)" stroke="#f472b6" stroke-width="1.3" />
+              <path d="M 188 47 L 202 47 L 204 37 L 199 41 L 195 34 L 191 41 L 186 37 Z" fill="#1e293b" stroke="#f472b6" stroke-width="1.4" stroke-linejoin="round" />
+              <line x1="195" y1="30" x2="195" y2="34" stroke="#f472b6" stroke-width="1.4" stroke-linecap="round" />
+              <line x1="193" y1="32" x2="197" y2="32" stroke="#f472b6" stroke-width="1.4" stroke-linecap="round" />
+              <!-- Emerging Neon Knight at Portal B -->
+              <path class="wc-knight-hero" d="M 147 62 L 165 62 L 163 55 L 159 47 L 164 41 L 161 34 L 155 32 L 153 29 L 150 32 L 144 37 L 146 42 L 151 41 L 149 54 Z" fill="#e2e8f0" stroke="#06d6a0" stroke-width="1.6" stroke-linejoin="round" />
+              <!-- Check strike ray & warp sparks -->
+              <line x1="164" y1="45" x2="185" y2="41" stroke="#facc15" stroke-width="1.6" stroke-dasharray="3 3" stroke-linecap="round" />
+              <circle cx="96" cy="56" r="2.2" fill="#38bdf8" />
+              <circle cx="122" cy="49" r="1.8" fill="#facc15" />
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Warp Chess</h2>
+            <p class="game-card__desc">Tactical chess with linked warp portals, telefrag captures, 3-tier AI, and seeded puzzles.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Starfield Survivor -->
+        <a href="starfield-survivor/" class="game-card" id="card-starfield-survivor">
+          <div class="game-card__thumb game-card__thumb--starfield">
+            <svg class="ss-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="ss-nebula" cx="52%" cy="48%" r="54%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+                  <stop offset="55%" stop-color="#a855f7" stop-opacity="0.12" />
+                  <stop offset="100%" stop-color="#06080f" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="ss-mine-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.6" />
+                  <stop offset="65%" stop-color="#a855f7" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                </radialGradient>
+                <radialGradient id="ss-emp-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+                  <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.16" />
+                  <stop offset="100%" stop-color="#06d6a0" stop-opacity="0.34" />
+                </radialGradient>
+                <linearGradient id="ss-comet-tail" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fef08a" />
+                  <stop offset="45%" stop-color="#fb923c" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <!-- Deep-space nebula & starfield -->
+              <circle cx="122" cy="78" r="88" fill="url(#ss-nebula)" />
+              <g fill="#cbd5e1">
+                <circle cx="22" cy="20" r="1" fill-opacity="0.65" />
+                <circle cx="56" cy="14" r="1.2" fill-opacity="0.75" />
+                <circle cx="96" cy="24" r="0.9" fill-opacity="0.5" />
+                <circle cx="148" cy="16" r="1.1" fill-opacity="0.7" />
+                <circle cx="212" cy="22" r="1" fill-opacity="0.6" />
+                <circle cx="28" cy="134" r="1.1" fill-opacity="0.65" />
+                <circle cx="218" cy="138" r="1.2" fill-opacity="0.7" />
+                <circle cx="178" cy="144" r="0.9" fill-opacity="0.5" />
+              </g>
+
+              <!-- Expanding cyan Pulse Ring with upper-left safe gap -->
+              <path d="M 96 42 A 48 48 0 1 1 56 64" fill="none" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="96" cy="42" r="2.2" fill="#e0f2fe" />
+              <circle cx="56" cy="64" r="2.2" fill="#e0f2fe" />
+
+              <!-- Gravity Mine & pull field (lower-right) -->
+              <circle class="ss-mine-aura" cx="186" cy="112" r="26" fill="url(#ss-mine-glow)" />
+              <circle cx="186" cy="112" r="21" fill="none" stroke="#a855f7" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="3 4" />
+              <polygon points="186,99 189,107 197,106 191,112 197,118 189,117 186,125 183,117 175,118 181,112 175,106 183,107" fill="#1e1038" stroke="#c084fc" stroke-width="1.3" />
+              <circle cx="186" cy="112" r="2.6" fill="#e9d5ff" />
+
+              <!-- Comet Lance lock-on telegraph & blazing comet (upper-right) -->
+              <line class="ss-telegraph-line" x1="224" y1="20" x2="140" y2="66" stroke="#fb923c" stroke-opacity="0.55" stroke-width="1.3" stroke-dasharray="4 4" stroke-linecap="round" />
+              <polygon points="214,26 176,47 182,53" fill="url(#ss-comet-tail)" />
+              <circle cx="179" cy="45" r="5.5" fill="#fb923c" />
+              <circle cx="179" cy="45" r="2.6" fill="#fef9c3" />
+
+              <!-- Tumbling Asteroid (left-center) -->
+              <polygon points="48,76 62,70 70,82 64,95 50,94 42,84" fill="#451a03" fill-opacity="0.55" stroke="#fb923c" stroke-width="1.6" stroke-linejoin="round" />
+
+              <!-- Diamond Shards -->
+              <polygon points="134,26 144,30 134,34 130,30" fill="#f472b6" />
+              <polygon points="154,132 162,136 154,140 150,136" fill="#e879f9" />
+
+              <!-- Jagged electric Graze arc from asteroid to ship Surge Ring -->
+              <polyline points="68,85 83,82 88,92 103,89" fill="none" stroke="#c084fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="68,85 83,82 88,92 103,89" fill="none" stroke="#e0f2fe" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Expanding EMP Shockwave Ring around launch point -->
+              <circle class="ss-emp-ring" cx="92" cy="114" r="34" fill="url(#ss-emp-glow)" stroke="#38bdf8" stroke-opacity="0.72" stroke-width="1.8" />
+
+              <!-- Phase Dash afterimages -->
+              <polygon class="ss-dash-trail" points="92,102 83,121 92,116 101,121" fill="#a855f7" fill-opacity="0.35" />
+              <polygon class="ss-dash-trail" points="107,90 98,109 107,104 116,109" fill="#38bdf8" fill-opacity="0.55" />
+
+              <!-- Ship Surge Ring & Hero Interceptor -->
+              <circle cx="122" cy="78" r="18" fill="none" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="1.5" />
+              <path d="M 122 60 A 18 18 0 1 1 105 83" fill="none" stroke="#06d6a0" stroke-width="2" stroke-linecap="round" />
+              <g class="ss-ship-hero">
+                <polygon points="118,86 122,101 126,86" fill="#06d6a0" fill-opacity="0.55" />
+                <polygon points="122,64 111,88 122,82 133,88" fill="#06d6a0" stroke="#a7f3d0" stroke-width="0.9" stroke-linejoin="round" />
+                <polygon points="122,70 118,80 122,78 126,80" fill="#ffffff" fill-opacity="0.45" />
+                <circle cx="122" cy="78" r="2.2" fill="#ffffff" />
+              </g>
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Starfield Survivor</h2>
+            <p class="game-card__desc">Weave through bullet-hell cosmic debris, graze threats to charge your EMP Phase Dash, and survive.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+        <!-- Bit Breaker -->
+        <a href="bit-breaker/" class="game-card" id="card-bit-breaker">
+          <div class="game-card__thumb game-card__thumb--bit-breaker">
+            <svg class="bb-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="bb-boom-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fde047" stop-opacity="0.7" />
+                  <stop offset="45%" stop-color="#ff3b30" stop-opacity="0.32" />
+                  <stop offset="100%" stop-color="#ff3b30" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="bb-trail-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00ffcc" stop-opacity="0.2" />
+                  <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#ffffff" />
+                </linearGradient>
+                <linearGradient id="bb-paddle-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00ffcc" />
+                  <stop offset="50%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#00ffcc" />
+                </linearGradient>
+              </defs>
+
+              <!-- Subtle arena grid -->
+              <g stroke="#38bdf8" stroke-opacity="0.08" stroke-width="1">
+                <line x1="40" y1="8" x2="40" y2="152" />
+                <line x1="80" y1="8" x2="80" y2="152" />
+                <line x1="120" y1="8" x2="120" y2="152" />
+                <line x1="160" y1="8" x2="160" y2="152" />
+                <line x1="200" y1="8" x2="200" y2="152" />
+                <line x1="12" y1="40" x2="228" y2="40" />
+                <line x1="12" y1="80" x2="228" y2="80" />
+                <line x1="12" y1="120" x2="228" y2="120" />
+              </g>
+
+              <!-- Top row: Neon Crimson & Armored Bricks -->
+              <rect x="24" y="20" width="32" height="11" rx="2.5" fill="#ff0055" stroke="#fda4af" stroke-opacity="0.4" stroke-width="0.8" />
+              <rect x="61" y="20" width="32" height="11" rx="2.5" fill="#475569" stroke="#cbd5e1" stroke-width="1" />
+              <!-- Armored fracture line -->
+              <polyline points="72,21 77,26 74,30" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" />
+              <rect x="98" y="20" width="32" height="11" rx="2.5" fill="#ff0055" stroke="#fda4af" stroke-opacity="0.4" stroke-width="0.8" />
+              <rect x="135" y="20" width="32" height="11" rx="2.5" fill="#1d4ed8" stroke="#7dd3fc" stroke-width="1" />
+              <rect x="172" y="20" width="32" height="11" rx="2.5" fill="#ff0055" stroke="#fda4af" stroke-opacity="0.4" stroke-width="0.8" />
+
+              <!-- Row 2: Amber & Explosive Core mid-detonation -->
+              <rect x="24" y="36" width="32" height="11" rx="2.5" fill="#ff6b00" />
+              <rect x="61" y="36" width="32" height="11" rx="2.5" fill="#ffbb00" />
+              <rect x="172" y="36" width="32" height="11" rx="2.5" fill="#ff6b00" />
+
+              <!-- Explosive Core & shockwave ring -->
+              <circle class="bb-boom-aura" cx="151" cy="41.5" r="24" fill="url(#bb-boom-glow)" />
+              <circle class="bb-boom-ring" cx="151" cy="41.5" r="16" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-opacity="0.8" />
+              <rect x="135" y="36" width="32" height="11" rx="2.5" fill="#991b1b" stroke="#fb923c" stroke-width="1.2" />
+              <polygon points="151,37.5 156,41.5 151,45.5 146,41.5" fill="#fef08a" />
+
+              <!-- Row 3: Cyan bricks & Obsidian-Gold Ricochet Bumpers -->
+              <rect x="24" y="52" width="32" height="11" rx="2.5" fill="#1e293b" stroke="#facc15" stroke-width="1.3" />
+              <rect x="61" y="52" width="32" height="11" rx="2.5" fill="#00ffcc" />
+              <rect x="98" y="52" width="32" height="11" rx="2.5" fill="#00aaff" />
+              <rect x="172" y="52" width="32" height="11" rx="2.5" fill="#1e293b" stroke="#facc15" stroke-width="1.3" />
+
+              <!-- Explosion sparks -->
+              <circle cx="129" cy="31" r="1.8" fill="#fef08a" />
+              <circle cx="169" cy="32" r="1.6" fill="#ff6b00" />
+              <circle cx="164" cy="54" r="1.5" fill="#fde047" />
+              <circle cx="136" cy="56" r="1.4" fill="#ff0055" />
+
+              <!-- Falling Power-Up Capsule (Twin Lasers 'L') -->
+              <g>
+                <rect x="64" y="79" width="24" height="13" rx="6.5" fill="#090d1a" stroke="#ff2a85" stroke-width="1.6" />
+                <text x="76" y="88.3" text-anchor="middle" fill="#ff2a85" font-family="Orbitron, sans-serif" font-size="8" font-weight="700">L</text>
+              </g>
+
+              <!-- Curved Neon Ball Bounce Trajectory -->
+              <path d="M 116 127 L 194 84 L 151 45" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path class="bb-trail-line" d="M 116 127 L 194 84 L 151 45" fill="none" stroke="url(#bb-trail-grad)" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- Plasma Ball at strike point -->
+              <circle class="bb-ball-hero" cx="151" cy="48" r="4.5" fill="#ffffff" stroke="#00ffcc" stroke-width="1.6" />
+
+              <!-- Twin Laser Beams firing upward from Paddle -->
+              <line x1="93" y1="123" x2="93" y2="75" stroke="#ff2a85" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round" />
+              <line x1="93" y1="123" x2="93" y2="75" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
+              <line x1="143" y1="123" x2="143" y2="96" stroke="#ff2a85" stroke-opacity="0.4" stroke-width="4" stroke-linecap="round" />
+              <line x1="143" y1="123" x2="143" y2="96" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" />
+
+              <!-- Paddle with Twin Turret Tips -->
+              <rect x="91" y="124" width="4" height="5" rx="1" fill="#ff2a85" />
+              <rect x="141" y="124" width="4" height="5" rx="1" fill="#ff2a85" />
+              <rect class="bb-paddle-glow" x="85" y="128" width="66" height="9" rx="4.5" fill="url(#bb-paddle-grad)" />
+              <rect x="91" y="129.5" width="54" height="2" rx="1" fill="#ffffff" fill-opacity="0.75" />
+
+              <!-- Safety Shield Laser Floor -->
+              <line x1="20" y1="147" x2="220" y2="147" stroke="#facc15" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round" />
+              <line x1="20" y1="147" x2="220" y2="147" stroke="#facc15" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="8 5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Bit Breaker</h2>
+            <p class="game-card__desc">Smash through 10 neon brick formations with explosive cores, armored blocks, and 6 power-up capsules.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+
+
+        <!-- Gravity Wars -->
+        <a href="gravity-wars/" class="game-card" id="card-gravity-wars">
+          <div class="game-card__thumb game-card__thumb--gravity-wars">
+            <svg class="gw-thumb-svg" viewBox="0 0 240 160" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <radialGradient id="gw-planet-violet" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#f3e8ff" />
+                  <stop offset="40%" stop-color="#a78bfa" />
+                  <stop offset="100%" stop-color="#2e1065" />
+                </radialGradient>
+                <radialGradient id="gw-planet-cyan" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#e0f2fe" />
+                  <stop offset="40%" stop-color="#38bdf8" />
+                  <stop offset="100%" stop-color="#0c4a6e" />
+                </radialGradient>
+              </defs>
+              <!-- Equipotential gravity well contour rings -->
+              <circle class="gw-well-ring" cx="95" cy="65" r="46" fill="none" stroke="#a78bfa" stroke-opacity="0.18" stroke-dasharray="5 4" />
+              <circle class="gw-well-ring" cx="95" cy="65" r="33" fill="none" stroke="#a78bfa" stroke-opacity="0.32" />
+              <circle class="gw-well-ring" cx="158" cy="105" r="36" fill="none" stroke="#38bdf8" stroke-opacity="0.2" stroke-dasharray="4 4" />
+              <circle class="gw-well-ring" cx="158" cy="105" r="24" fill="none" stroke="#38bdf8" stroke-opacity="0.35" />
+              <!-- Planets -->
+              <circle class="gw-planet" cx="95" cy="65" r="20" fill="url(#gw-planet-violet)" />
+              <circle class="gw-planet" cx="158" cy="105" r="14" fill="url(#gw-planet-cyan)" />
+              <!-- Glowing curved orbital slingshot trajectory -->
+              <path class="gw-orbit-glow" d="M 28 112 C 58 18, 128 18, 134 86 S 184 142, 212 54" fill="none" stroke="#facc15" stroke-width="5" stroke-opacity="0.28" stroke-linecap="round" />
+              <path class="gw-orbit-line" d="M 28 112 C 58 18, 128 18, 134 86 S 184 142, 212 54" fill="none" stroke="#facc15" stroke-width="2.2" stroke-dasharray="5 5" stroke-linecap="round" />
+              <!-- Ships & projectile -->
+              <polygon points="34,112 22,106 25,112 22,118" fill="#06d6a0" />
+              <polygon points="206,54 218,48 215,54 218,60" fill="#f472b6" />
+              <circle class="gw-shot" cx="131" cy="72" r="3.5" fill="#ffffff" stroke="#facc15" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="game-card__body">
+            <h2 class="game-card__title">Gravity Wars</h2>
+            <p class="game-card__desc">Slingshot artillery ordnance around planetary gravity wells and black holes in solo challenges or AI duels.</p>
+            <span class="game-card__cta">Play <span class="game-card__cta-arrow">→</span></span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Game Ideas Section -->
+      <section class="game-ideas" id="game-ideas" aria-label="Game Ideas">
+        <h2 class="section-title">Game Ideas</h2>
+        <ul class="idea-list">
+
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Echo Memory</h3>
+              <p class="idea-item__desc">Test your recall in this synthwave-inspired audio and visual sequence puzzle.
+              </p>
+            </div>
+          </li>
+
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Laser Maze</h3>
+              <p class="idea-item__desc">Rotate mirrors and prisms to guide laser beams through increasingly devious
+                puzzle grids.</p>
+            </div>
+          </li>
+
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Drift Circuit</h3>
+              <p class="idea-item__desc">Master tight corners on neon-lit tracks in this top-down drift racing game.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Rhythm Dash</h3>
+              <p class="idea-item__desc">Run, jump, and slide to the beat in a music-synced obstacle course.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Void Sweeper</h3>
+              <p class="idea-item__desc">Clear a minefield of dark-matter anomalies in this logic puzzler with a
+                deep-space twist.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Hex Conquest</h3>
+              <p class="idea-item__desc">Capture territory on a glowing hex grid through strategic placement and
+                flanking.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Color Cascade</h3>
+              <p class="idea-item__desc">Match colors to trigger chain reactions that cascade across the board in a
+                satisfying puzzle rush.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Shadow Runner</h3>
+              <p class="idea-item__desc">Sprint through a platformer where light and shadow reveal — or hide — the path
+                forward.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Orbital</h3>
+              <p class="idea-item__desc">Launch satellites into stable orbits using gravity slingshots in this
+                meditative physics puzzle.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Circuit Logic</h3>
+              <p class="idea-item__desc">Wire up glowing circuit components to complete connections and power up each
+                level.</p>
+            </div>
+          </li>
+          <li class="idea-item idea-item--shipped">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Gravity Wars <a href="gravity-wars/" class="idea-item__badge">Now Playable →</a></h3>
+              <p class="idea-item__desc">Aim and fire projectiles across planetary gravity fields in this artillery
+                strategy game — now live in The Arcade with AI opponents and orbital challenges.</p>
+            </div>
+          </li>
+
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Word Reactor</h3>
+              <p class="idea-item__desc">Chain words together letter by letter to build combos and keep the reactor from
+                overloading.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Reflex Grid</h3>
+              <p class="idea-item__desc">Tap glowing cells as they light up in this rapid-fire reaction speed challenge.
+              </p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Synth Sequencer</h3>
+              <p class="idea-item__desc">Compose layered beats on a neon grid in this playable music creation toy.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Tile Tactics</h3>
+              <p class="idea-item__desc">Flip your opponent's tiles through clever placement in this Reversi-inspired
+                strategy duel.</p>
+            </div>
+          </li>
+
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Photon Pool</h3>
+              <p class="idea-item__desc">Neon billiards with light-trail physics and trick-shot challenges.</p>
+            </div>
+          </li>
+
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Neon Tetris</h3>
+              <p class="idea-item__desc">The classic block-stacking game with cyberpunk flair and power-up rows.</p>
+            </div>
+          </li>
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Plasma Pinball</h3>
+              <p class="idea-item__desc">A full pinball table with bumpers, ramps, and multi-ball combos.</p>
+            </div>
+          </li>
+
+          <li class="idea-item">
+            <div class="idea-item__bullet"></div>
+            <div class="idea-item__text">
+              <h3 class="idea-item__title">Cascade</h3>
+              <p class="idea-item__desc">Place energy drops that flow downhill — route the stream to the goal.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="site-footer">
+      <p class="site-footer__text">
+        Built for the browser · <a href="/" style="color: var(--color-accent-cyan); text-decoration: none;">Home</a>
+      </p>
+    </footer>
+
+  </div>
+
+</body>
+
+</html>

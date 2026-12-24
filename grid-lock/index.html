@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+  <meta name="description" content="Grid Lock — slide interlocking cyber-acrylic blocks around immovable Grid Pillars across 20 tactical puzzles to free the orange target core.">
+  <title>Grid Lock — Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+  <!-- Shared animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+
+  <div class="game-page">
+    <header class="arcade-header">
+      <a href="../" class="back-link" id="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient title-gl">Grid Lock</h1>
+      <div class="arcade-header__right">
+        <button type="button" class="header-btn mute-btn" id="btn-mute" title="Toggle sound (M)" aria-pressed="false" aria-label="Toggle sound">🔊 SFX</button>
+      </div>
+    </header>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud__title-group">
+        <span class="hud__level" id="hud-level">Level 1</span>
+        <span class="hud__name" id="hud-name">First Breach</span>
+      </div>
+      <div class="hud__scores">
+        <span class="hud__stat hud__par" id="hud-par">Par: 4</span>
+        <span class="hud__stat hud__best" id="hud-best">Best: --</span>
+        <span class="hud__stat hud__moves" id="hud-moves">Moves: 0</span>
+      </div>
+    </div>
+
+    <!-- Game Board -->
+    <div class="game-container" id="game-container">
+      <div id="game-board" class="game-board">
+        <!-- Cells and blocks injected by JS -->
+      </div>
+
+      <!-- Row 3 Exit Gate Beacon -->
+      <div id="exit-gate" class="exit-gate" aria-hidden="true">
+        <span class="exit-gate__post exit-gate__post--top"></span>
+        <span class="exit-gate__chevrons">
+          <span>›</span><span>›</span><span>›</span>
+        </span>
+        <span class="exit-gate__label">EXIT</span>
+        <span class="exit-gate__post exit-gate__post--bottom"></span>
+      </div>
+
+      <!-- Particle FX Layer -->
+      <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+      <!-- Unified Overlays -->
+      <div class="overlay-manager overlay-manager--visible" id="overlay-manager">
+        <div class="overlay__bg"></div>
+
+        <!-- Start Panel -->
+        <div class="overlay-panel panel--active" id="panel-start">
+          <h2 class="overlay__title title-gl">Grid Lock</h2>
+          <p class="overlay__subtitle">Slide interlocking blocks along their rails to guide the orange core through the right Exit Gate.</p>
+          <div class="stars-badge" id="start-stars">★ 0 / 60</div>
+          <div class="overlay-actions">
+            <button type="button" class="menu-btn" id="btn-start">Play Game</button>
+            <button type="button" class="menu-btn menu-btn--alt" id="btn-levels">Levels</button>
+          </div>
+        </div>
+
+        <!-- Win / Level Complete Panel -->
+        <div class="overlay-panel panel--hidden" id="panel-win">
+          <h2 class="overlay__title title-gl" id="win-title">Level Complete!</h2>
+          <div class="win-stars" id="win-stars" aria-label="Star rating"></div>
+          <p class="overlay__subtitle" id="level-stats">Moves: 0</p>
+          <div class="overlay-actions">
+            <button type="button" class="menu-btn" id="btn-next">Next Level</button>
+            <button type="button" class="menu-btn menu-btn--alt" id="btn-replay">Replay</button>
+            <button type="button" class="menu-btn menu-btn--alt" id="btn-win-levels">Levels</button>
+          </div>
+        </div>
+
+        <!-- Campaign Complete Panel -->
+        <div class="overlay-panel panel--hidden" id="panel-complete">
+          <h2 class="overlay__title title-gl" id="complete-title">All 20 Grids Unlocked!</h2>
+          <div class="win-stars win-stars--grand" aria-hidden="true">
+            <span class="win-star win-star--earned">★</span>
+            <span class="win-star win-star--earned">★</span>
+            <span class="win-star win-star--earned">★</span>
+          </div>
+          <p class="overlay__subtitle" id="complete-stats">Campaign Complete</p>
+          <div class="overlay-actions">
+            <button type="button" class="menu-btn" id="btn-complete-levels">Level Select</button>
+            <button type="button" class="menu-btn menu-btn--alt" id="btn-complete-restart">Play Level 1</button>
+          </div>
+        </div>
+
+        <!-- Levels Panel -->
+        <div class="overlay-panel panel--hidden overlay-panel--levels" id="panel-levels">
+          <h2 class="overlay__title title-gl">Select Level</h2>
+          <div class="levels-summary" id="levels-stars-summary">★ 0 / 60 Stars</div>
+          <div class="levels-grid" id="levels-grid">
+            <!-- Level buttons injected by JS -->
+          </div>
+          <button type="button" class="menu-btn menu-btn--alt" id="btn-close-levels" style="margin-top: 18px;">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-row">
+      <button type="button" class="icon-btn" id="btn-undo" aria-label="Undo Move" title="Undo (Z)" disabled>↶ Undo</button>
+      <button type="button" class="icon-btn" id="btn-reset" aria-label="Reset Level" title="Reset Level (R)">↻ Reset</button>
+      <button type="button" class="icon-btn" id="btn-controls-levels" aria-label="Level Select" title="Level Select (L)">☰ Levels</button>
+    </div>
+    <p class="controls-hint">Drag blocks or use Tab + Arrow keys · Z Undo · R Reset · M Mute</p>
+
+  </div>
+
+  <script src="levels.js?v=2"></script>
+  <script src="audio.js?v=2"></script>
+  <script src="game.js?v=2"></script>
+</body>
+
+</html>

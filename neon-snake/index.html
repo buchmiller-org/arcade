@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Neon Snake — classic snake reimagined with neon visuals, pulsing synth beats, portals, and combo multipliers.">
+  <title>Neon Snake — Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+  <!-- Shared animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+
+  <div class="game-page">
+
+    <header class="arcade-header">
+      <a href="../" class="back-link" id="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient title-ns">Neon Snake</h1>
+    </header>
+
+    <!-- Mode Bar -->
+    <div class="mode-bar" aria-label="Mode and audio controls">
+      <div class="mode-bar__modes" role="group" aria-label="Game mode">
+        <button type="button" class="mode-btn is-active" data-mode="classic">Classic</button>
+        <button type="button" class="mode-btn" data-mode="walls">Solid Walls</button>
+        <button type="button" class="mode-btn" data-mode="portal">Portal Grid</button>
+        <button type="button" class="mode-btn" data-mode="blitz">Speed Blitz</button>
+      </div>
+      <div class="mode-bar__actions">
+        <button type="button" class="mini-btn" id="restart-btn" aria-label="Restart run">↻ Restart</button>
+        <button type="button" class="mini-btn mute-btn" id="mute-btn" aria-pressed="false" aria-label="Mute audio">🔊 SFX</button>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="hud__left">
+        <span class="hud__score" id="hud-score">Score: 0</span>
+      </div>
+      <div class="hud__meta">
+        <div class="hud__combo-wrap" id="hud-combo-wrap" aria-label="Combo multiplier">
+          <span class="hud__combo" id="hud-combo">x1</span>
+          <span class="hud__combo-bar" aria-hidden="true">
+            <span class="hud__combo-fill" id="hud-combo-fill"></span>
+          </span>
+        </div>
+        <span class="hud__shield" id="hud-shield" hidden>🛡 x1</span>
+        <span class="hud__timer" id="hud-timer" hidden>60.0s</span>
+      </div>
+      <div class="hud__right">
+        <span class="hud__high" id="hud-high">Best: 0</span>
+      </div>
+    </div>
+
+    <!-- Canvas + Overlays -->
+    <div class="canvas-wrap" id="canvas-wrap">
+      <canvas id="game-canvas" width="600" height="600"></canvas>
+
+      <!-- Start Overlay -->
+      <div class="overlay overlay--visible" id="overlay-start">
+        <div class="overlay__bg"></div>
+        <div class="overlay__content">
+          <h2 class="overlay__title">Neon Snake</h2>
+          <p class="overlay__mode-badge" id="start-mode-name">Classic</p>
+          <p class="overlay__subtitle" id="start-mode-desc">Wrap-around grid. Eat fast to chain combos and grab Overclock Gold &amp; Phase Shield orbs.</p>
+          <div class="overlay__snake-art" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="overlay__modes" role="group" aria-label="Quick select mode">
+            <button type="button" class="mode-pill is-active" data-mode-pick="classic">Classic</button>
+            <button type="button" class="mode-pill" data-mode-pick="walls">Solid Walls</button>
+            <button type="button" class="mode-pill" data-mode-pick="portal">Portal Grid</button>
+            <button type="button" class="mode-pill" data-mode-pick="blitz">Speed Blitz</button>
+          </div>
+          <button type="button" class="overlay__cta" id="btn-start">Start Run</button>
+          <p class="overlay__prompt">Press Arrow / WASD, Space, or tap arena</p>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="overlay overlay--hidden" id="overlay-gameover">
+        <div class="overlay__bg"></div>
+        <div class="overlay__content">
+          <h2 class="overlay__title" id="gameover-title">Game Over</h2>
+          <p class="overlay__mode-badge" id="gameover-mode-name">Classic</p>
+          <p class="overlay__final-label">Score</p>
+          <div class="overlay__final-score" id="final-score">0</div>
+          <div class="overlay__stats" id="final-stats">Max Combo x1 · 0 Food</div>
+          <div class="overlay__high-score" id="final-high">Best: 0</div>
+          <div class="overlay__new-best overlay--hidden" id="new-best" hidden>★ New Best! ★</div>
+          <div class="overlay__modes" role="group" aria-label="Switch mode">
+            <button type="button" class="mode-pill is-active" data-mode-pick="classic">Classic</button>
+            <button type="button" class="mode-pill" data-mode-pick="walls">Solid Walls</button>
+            <button type="button" class="mode-pill" data-mode-pick="portal">Portal Grid</button>
+            <button type="button" class="mode-pill" data-mode-pick="blitz">Speed Blitz</button>
+          </div>
+          <button type="button" class="overlay__cta" id="btn-retry">Play Again</button>
+          <p class="overlay__prompt">Press Space, Enter, or tap to play again</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="controls-hint">
+      <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>WASD</kbd> steer · <kbd>R</kbd> restart · <kbd>M</kbd> mute
+    </p>
+
+    <!-- Mobile D-pad -->
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="mobile-controls__row">
+        <div class="mobile-btn mobile-btn--spacer"></div>
+        <button type="button" class="mobile-btn" data-dir="up" aria-label="Up">▲</button>
+        <div class="mobile-btn mobile-btn--spacer"></div>
+      </div>
+      <div class="mobile-controls__row">
+        <button type="button" class="mobile-btn" data-dir="left" aria-label="Left">◀</button>
+        <button type="button" class="mobile-btn" data-dir="down" aria-label="Down">▼</button>
+        <button type="button" class="mobile-btn" data-dir="right" aria-label="Right">▶</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="audio.js?v=2"></script>
+  <script src="renderer.js?v=2"></script>
+  <script src="game.js?v=2"></script>
+
+</body>
+
+</html>
