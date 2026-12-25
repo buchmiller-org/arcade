@@ -43,6 +43,6 @@ find "$TARGET_DIR" -type f \( -name "*.html" -o -name "*.css" -o -name "*.js" \)
 echo "✓ Created $NAME/ from template"
 echo ""
 echo "Remaining steps:"
-echo "1. Customize $NAME/game.js, $NAME/style.css, and $NAME/index.html"
+echo "1. Customize $NAME/audio.js, $NAME/game.js, $NAME/style.css, and $NAME/index.html"
 echo "2. Add a game card to index.html and thumbnail gradient to landing.css"
 echo "3. Run: python3 scripts/check.py"

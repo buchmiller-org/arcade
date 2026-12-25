@@ -71,8 +71,10 @@ See [`.agents/workflows/add-arcade-game.md`](.agents/workflows/add-arcade-game.m
 
 ## Quality Standard
 
+- `.templates/arcade-game/` ships with `audio.js`, a compact `.arcade-header` mute button (`M`), guarded JSON `Store`, HiDPI `WORLD` scaling, and a `1/60` fixed-timestep loop.
 - [`gravity-wars/`](gravity-wars/) sets the bar for craft—HiDPI rendering, fixed-timestep `1/60` simulation, procedural Web Audio + mute toggle, guarded `localStorage`, and bespoke inline SVG card art.
 - **Polish each game's native UX; never clone one game's menu shell onto another genre.** See [`docs/arcade-quality-roadmap.md`](docs/arcade-quality-roadmap.md).
+- `scripts/check.py` enforces relative paths, card/folder sync, page metadata, no CSS `@import` Google Fonts, no cross-game leaks, and inline `viewBox="0 0 240 160"` SVG artwork on every `.game-card`.
 
 ---
 

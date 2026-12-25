@@ -21,7 +21,7 @@
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
 
   <!-- Game-Specific Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=1">
 </head>
 
 <body>
@@ -37,6 +37,9 @@
     <header class="arcade-header">
       <a href="../" class="back-link">← Back to Arcade</a>
       <h1 class="arcade-header__title arcade-header__title--gradient">Game Title</h1>
+      <div class="arcade-header__right">
+        <button type="button" class="mute-btn" id="btn-mute" title="Toggle sound (M)" aria-pressed="false" aria-label="Toggle sound">🔊 SFX</button>
+      </div>
     </header>
 
     <!-- Main Game Area -->
@@ -81,7 +84,8 @@
   </div>
 
   <!-- Game Scripts (split into multiple files if complexity grows) -->
-  <script src="game.js"></script>
+  <script src="audio.js?v=1"></script>
+  <script src="game.js?v=1"></script>
 
 </body>
 

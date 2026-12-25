@@ -8,6 +8,7 @@ Enforces architecture rules from AGENTS.md:
 3. Required page metadata (<title>, viewport, meta description, back link)
 4. No CSS @import of Google Fonts
 5. No cross-game asset imports (games may only reference ../ and ../styles.css)
+6. Every .game-card in index.html contains an inline <svg> with viewBox="0 0 240 160"
 
 Exit code: 0 on success, 1 on any violation.
 """
@@ -99,6 +100,51 @@ def check_landing_cards(repo_root: Path) -> list[str]:
     return errors
 
 
+def check_landing_card_svg_artwork(repo_root: Path) -> list[str]:
+    """Ensures every .game-card in index.html includes an inline <svg viewBox="0 0 240 160">."""
+    index_file = repo_root / 'index.html'
+    if not index_file.is_file():
+        return ["Missing root index.html"]
+
+    class CardSVGExtractor(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.current_card = None
+            self.cards = []
+
+        def handle_starttag(self, tag, attrs):
+            attr_dict = dict(attrs)
+            if tag == 'a':
+                classes = attr_dict.get('class', '').split()
+                if 'game-card' in classes:
+                    label = attr_dict.get('href') or attr_dict.get('id') or 'unknown-card'
+                    self.current_card = {'label': label, 'viewboxes': []}
+            elif tag == 'svg' and self.current_card is not None:
+                raw_vb = attr_dict.get('viewbox', '')
+                normalized_vb = ' '.join(raw_vb.split())
+                self.current_card['viewboxes'].append(normalized_vb)
+
+        def handle_endtag(self, tag):
+            if tag == 'a' and self.current_card is not None:
+                self.cards.append(self.current_card)
+                self.current_card = None
+
+    parser = CardSVGExtractor()
+    parser.feed(index_file.read_text(encoding='utf-8', errors='ignore'))
+
+    errors = []
+    for card in parser.cards:
+        label = card['label']
+        viewboxes = card['viewboxes']
+        if not viewboxes:
+            errors.append(f"index.html: .game-card '{label}' is missing inline <svg> artwork")
+        elif '0 0 240 160' not in viewboxes:
+            found = ', '.join(repr(vb) for vb in viewboxes)
+            errors.append(f"index.html: .game-card '{label}' must have an inline <svg> with viewBox=\"0 0 240 160\" (found: {found})")
+
+    return errors
+
+
 def check_page_metadata_and_backlinks(repo_root: Path) -> list[str]:
     errors = []
     for game_dir in iter_game_dirs(repo_root):
@@ -184,6 +230,7 @@ def main():
         ("Page metadata and back links", check_page_metadata_and_backlinks),
         ("No CSS @import for Google Fonts", check_no_css_font_imports),
         ("No cross-game asset leaks", check_no_cross_project_asset_imports),
+        ("Landing card inline 240x160 SVG artwork", check_landing_card_svg_artwork),
     ]
 
     total_errors = 0
