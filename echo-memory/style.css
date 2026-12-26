@@ -1,0 +1,477 @@
+/* ============================================
+   Echo Memory — Synthwave Radial Deck Styles
+   Inherits base design system from ../styles.css
+   ============================================ */
+
+.title-em {
+  background-image: linear-gradient(135deg, #f472b6, #a855f7, #38bdf8, #06d6a0);
+}
+
+/* --- Header Mute Toggle --- */
+.mute-btn {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.08);
+  color: var(--color-accent-cyan);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+}
+
+.mute-btn:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--color-accent-cyan);
+  box-shadow: 0 0 16px rgba(6, 214, 160, 0.25);
+  color: #fff;
+}
+
+.mute-btn.is-muted {
+  border-color: rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.55);
+  color: var(--color-text-muted);
+  box-shadow: none;
+}
+
+/* --- Layout --- */
+.game-container {
+  width: 100%;
+  max-width: 820px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 0 auto 36px;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- HUD / Telemetry Bar --- */
+.hud {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, rgba(16, 20, 42, 0.82), rgba(24, 12, 42, 0.78));
+  border: 1px solid rgba(168, 85, 247, 0.26);
+  border-radius: var(--radius-btn);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.hud__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.hud__item--center {
+  align-items: center;
+}
+
+.hud__item--end {
+  align-items: flex-end;
+}
+
+.hud__label {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(193, 203, 216, 0.85);
+}
+
+.hud__value {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: var(--color-accent-cyan);
+  text-shadow: 0 0 12px rgba(6, 214, 160, 0.4);
+  line-height: 1.25;
+}
+
+.hud__value--mult {
+  color: #f472b6;
+  text-shadow: 0 0 12px rgba(244, 114, 182, 0.45);
+}
+
+.hud__value--best {
+  color: var(--color-accent-yellow);
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+}
+
+/* --- Echo Shield Diamond Pips --- */
+.shield-pips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+}
+
+.shield-pip {
+  width: 13px;
+  height: 13px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  background: rgba(15, 23, 42, 0.7);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shield-pip.is-active {
+  border-color: #e0f2fe;
+  background: linear-gradient(135deg, #38bdf8, #06d6a0);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75), 0 0 4px rgba(6, 214, 160, 0.9);
+}
+
+.shield-pip.is-restored {
+  animation: shieldRestore 0.65s ease;
+}
+
+@keyframes shieldRestore {
+  0% {
+    transform: rotate(45deg) scale(1);
+    box-shadow: 0 0 6px rgba(56, 189, 248, 0.4);
+  }
+  45% {
+    transform: rotate(45deg) scale(1.45);
+    box-shadow: 0 0 24px rgba(6, 214, 160, 1);
+  }
+  100% {
+    transform: rotate(45deg) scale(1);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  }
+}
+
+/* --- Canvas Container & Aspect Ratio --- */
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 600px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  background: #070616;
+  box-shadow:
+    0 14px 42px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(168, 85, 247, 0.16),
+    inset 0 0 36px rgba(56, 189, 248, 0.06);
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* --- Compact Replay Pill --- */
+.replay-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(11, 16, 36, 0.78);
+  backdrop-filter: blur(8px);
+  color: #e0f2fe;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.replay-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #06d6a0;
+  background: rgba(16, 32, 54, 0.92);
+  box-shadow: 0 0 18px rgba(6, 214, 160, 0.35);
+}
+
+.replay-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.replay-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  border-color: rgba(148, 163, 184, 0.25);
+  box-shadow: none;
+}
+
+.replay-btn__icon {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: #38bdf8;
+}
+
+.replay-btn__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.22);
+  color: #7dd3fc;
+  font-size: 0.68rem;
+}
+
+/* --- Overlays --- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(22, 12, 46, 0.8), rgba(6, 8, 22, 0.9));
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  z-index: 10;
+}
+
+.overlay--visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.overlay--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.overlay__content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  max-width: 480px;
+  width: 100%;
+}
+
+.overlay__eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+
+.overlay__eyebrow--danger {
+  color: #fb7185;
+}
+
+.overlay__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #f472b6, #e0f2fe 45%, #06d6a0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.4));
+}
+
+.overlay__title--danger {
+  background: linear-gradient(135deg, #fb7185, #fb923c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 18px rgba(251, 113, 133, 0.45));
+}
+
+.overlay__desc {
+  font-size: 0.98rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  max-width: 410px;
+}
+
+.control-hints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.control-hint {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(226, 232, 240, 0.82);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 85, 247, 0.28);
+  background: rgba(15, 23, 42, 0.58);
+}
+
+/* --- Game Over Stats --- */
+.new-high-notice {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-accent-yellow);
+  text-shadow: 0 0 14px rgba(250, 204, 21, 0.6);
+}
+
+.gameover-stats {
+  width: 100%;
+  max-width: 310px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 18px;
+  border-radius: var(--radius-btn);
+  background: rgba(10, 14, 30, 0.68);
+  border: 1px solid rgba(168, 85, 247, 0.26);
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.stat-row span:last-child {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.stat-row--highlight {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stat-row--highlight span:last-child {
+  color: var(--color-accent-yellow);
+}
+
+/* --- Arcade Button --- */
+.arcade-btn {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #09071a;
+  background: linear-gradient(135deg, #06d6a0, #38bdf8 55%, #f472b6);
+  background-size: 160% 160%;
+  border: none;
+  border-radius: var(--radius-btn);
+  padding: 14px 30px;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), 0 0 10px rgba(244, 114, 182, 0.25);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-position 0.35s ease;
+}
+
+.arcade-btn:hover {
+  transform: translateY(-2px);
+  background-position: 100% 50%;
+  box-shadow: 0 0 32px rgba(6, 214, 160, 0.5), 0 0 18px rgba(244, 114, 182, 0.38);
+}
+
+.arcade-btn:active {
+  transform: translateY(0);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 640px) {
+  .page-wrapper {
+    padding: 0 12px;
+  }
+
+  .arcade-header {
+    padding: 12px 4px 0;
+    margin-bottom: 14px;
+    gap: 10px;
+  }
+
+  .hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .hud__item--center {
+    align-items: flex-end;
+  }
+
+  .hud__item--end {
+    align-items: flex-start;
+  }
+
+  .hud__value {
+    font-size: 1.12rem;
+  }
+
+  .shield-pips {
+    height: 22px;
+    gap: 8px;
+  }
+
+  .shield-pip {
+    width: 11px;
+    height: 11px;
+  }
+
+  .replay-btn {
+    right: 10px;
+    bottom: 10px;
+    padding: 6px 11px;
+    font-size: 0.65rem;
+  }
+
+  .overlay {
+    padding: 16px;
+  }
+
+  .overlay__desc {
+    font-size: 0.88rem;
+  }
+
+  .arcade-btn {
+    padding: 12px 22px;
+    font-size: 0.82rem;
+  }
+
+  .control-hint {
+    font-size: 0.56rem;
+    padding: 4px 8px;
+  }
+}

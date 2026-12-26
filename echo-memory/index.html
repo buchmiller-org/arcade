@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="description"
+    content="Echo Memory — test your recall on a glowing synthwave radial deck with analog tape echoes, expanding rings, and overdrive sprints.">
+  <title>Echo Memory — Arcade</title>
+
+  <!-- Google Fonts: Orbitron (headers) & Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap">
+
+  <!-- Shared Arcade Design System -->
+  <link rel="stylesheet" href="../styles.css">
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
+
+  <!-- Game-Specific Stylesheet -->
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+
+<body>
+
+  <!-- Shared animated arcade background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb--1" aria-hidden="true"></div>
+  <div class="orb orb--2" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+
+    <!-- Standard Arcade Header with Back Link -->
+    <header class="arcade-header">
+      <a href="../" class="back-link">← Back to Arcade</a>
+      <h1 class="arcade-header__title arcade-header__title--gradient title-em">Echo Memory</h1>
+      <div class="arcade-header__right">
+        <button type="button" class="mute-btn" id="btn-mute" title="Toggle sound (M)" aria-pressed="false"
+          aria-label="Toggle sound">🔊 SFX</button>
+      </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="game-container">
+
+      <!-- HUD / Telemetry Bar -->
+      <div class="hud" id="hud">
+        <div class="hud__item">
+          <span class="hud__label">ROUND</span>
+          <span class="hud__value" id="hud-round">1</span>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">SCORE</span>
+          <span class="hud__value" id="hud-score">0</span>
+        </div>
+        <div class="hud__item">
+          <span class="hud__label">SYNC</span>
+          <span class="hud__value hud__value--mult" id="hud-mult">×1</span>
+        </div>
+        <div class="hud__item hud__item--center">
+          <span class="hud__label">SHIELDS</span>
+          <div class="shield-pips" id="hud-shields" aria-label="Echo Shields">
+            <span class="shield-pip is-active" id="shield-pip-1" aria-hidden="true"></span>
+            <span class="shield-pip is-active" id="shield-pip-2" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="hud__item hud__item--end">
+          <span class="hud__label">BEST</span>
+          <span class="hud__value hud__value--best" id="hud-best">0</span>
+        </div>
+      </div>
+
+      <!-- Canvas & Overlay Container -->
+      <div class="canvas-wrap">
+        <canvas id="game-canvas" width="800" height="600"
+          aria-label="Echo Memory interactive synthwave radial deck"></canvas>
+
+        <!-- Compact Replay Pill -->
+        <button type="button" class="replay-btn" id="btn-replay" title="Replay current sequence (R)" disabled>
+          <span class="replay-btn__icon" aria-hidden="true">↻</span>
+          <span>Replay</span>
+          <span class="replay-btn__count" id="replay-count">1</span>
+        </button>
+
+        <!-- Start Overlay -->
+        <div class="overlay overlay--visible" id="overlay-start">
+          <div class="overlay__content">
+            <p class="overlay__eyebrow">Synthwave Sequence Deck</p>
+            <h2 class="overlay__title">ECHO MEMORY</h2>
+            <p class="overlay__desc">Listen to the synthwave pulse. Echo the sequence back as the ring expands from 4 to 8 harmonic pads.</p>
+            <button type="button" class="arcade-btn" id="btn-start">Start Session</button>
+            <div class="control-hints">
+              <span class="control-hint">Tap / Click Pads</span>
+              <span class="control-hint">Keys 1–8 · WASD (4-Pad)</span>
+              <span class="control-hint">R Replay · M Mute</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div class="overlay overlay--hidden" id="overlay-gameover">
+          <div class="overlay__content">
+            <p class="overlay__eyebrow overlay__eyebrow--danger">Tape Stopped</p>
+            <h2 class="overlay__title overlay__title--danger">SIGNAL FADED</h2>
+            <p class="new-high-notice" id="new-high-notice" style="display: none;">★ NEW HIGH SCORE ★</p>
+            <div class="gameover-stats">
+              <div class="stat-row"><span>Final Score</span><span id="final-score">0</span></div>
+              <div class="stat-row"><span>Round Reached</span><span id="final-round">1</span></div>
+              <div class="stat-row"><span>Longest Echo</span><span id="final-length">0</span></div>
+              <div class="stat-row"><span>Perfect Syncs</span><span id="final-syncs">0</span></div>
+              <div class="stat-row stat-row--highlight"><span>Best Round</span><span id="final-best-round">1</span></div>
+            </div>
+            <button type="button" class="arcade-btn" id="btn-restart">Play Again</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Game Modules -->
+  <script src="audio.js?v=2"></script>
+  <script src="renderer.js?v=2"></script>
+  <script src="game.js?v=2"></script>
+
+</body>
+
+</html>
