@@ -1,6 +1,6 @@
 # The Arcade
 
-A collection of 16 retro-neon browser arcade games built with pure static HTML, CSS, and JavaScript.
+A collection of 17 retro-neon browser arcade games built with pure static HTML, CSS, and JavaScript.
 
 ## Running Locally
 

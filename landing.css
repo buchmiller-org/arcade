@@ -1101,3 +1101,44 @@
   100% { opacity: 0.9; }
 }
 
+/* Hex Conquest SVG Thumbnail */
+.game-card__thumb--hex-conquest {
+  background:
+    radial-gradient(circle at 28% 54%, rgba(6, 214, 160, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 74% 52%, rgba(244, 114, 182, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 50% 74%, rgba(250, 204, 21, 0.16) 0%, transparent 42%),
+    linear-gradient(160deg, #071124 0%, #10162e 58%, #060914 100%);
+}
+
+.hc-thumb-svg {
+  filter: drop-shadow(0 0 8px rgba(6, 214, 160, 0.22));
+}
+
+.hc-pincer-beam {
+  animation: hcFlow 1.8s linear infinite;
+}
+
+.hc-leap-arc {
+  animation: hcFlow 2.2s linear infinite;
+}
+
+.hc-shield-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hcShieldSpin 10s linear infinite;
+}
+
+.hc-relay-glow {
+  animation: emEchoPulse 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes hcFlow {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes hcShieldSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
